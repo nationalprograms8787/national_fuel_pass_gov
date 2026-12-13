@@ -253,7 +253,7 @@
       flex: 1;
       overflow-y: auto;
       padding: 15px;
-      padding-bottom: 28px;
+      padding-bottom: 24px;
     }
 
     .card {
@@ -1100,7 +1100,7 @@
 
       <div class="login-footer">
         <div>Government of Pakistan – Fuel Quota System</div>
-        <div>Ver 1.3.1</div>
+        <div>Ver 1.3.2</div>
       </div>
     </div>
 
@@ -1217,8 +1217,38 @@
         </button>
       </div>
 
-      <!-- Shared Bottom Nav Slot for Owner on Payment Account Screen -->
-      <div id="account-bottom-nav-slot" style="display: none;"></div>
+      <!-- Bottom Nav for Owner on Payment Account Screen -->
+      <nav id="acc-owner-nav" class="bottom-nav" style="display: none;">
+        <div class="logs-pill">Logs</div>
+
+        <button type="button" class="nav-item" onclick="switchTab('dashboard')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9"></rect>
+            <rect x="14" y="3" width="7" height="5"></rect>
+            <rect x="14" y="12" width="7" height="9"></rect>
+            <rect x="3" y="16" width="7" height="5"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item active" onclick="switchTab('new')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+            <line x1="8" y1="8" x2="16" y2="8"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+            <line x1="8" y1="16" x2="12" y2="16"></line>
+          </svg>
+          <span>New Transaction</span>
+        </button>
+
+        <button type="button" class="nav-item" onclick="switchTab('history')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 14"></polyline>
+          </svg>
+          <span>History</span>
+        </button>
+      </nav>
     </div>
 
     <!-- ==================== 3. MAIN APP SCREEN ==================== -->
@@ -1409,40 +1439,38 @@
         </div>
       </div>
 
-      <!-- Bottom Navigation Bar (Moved into shared helper so Owner sees it on Payment Account screen too) -->
-      <div id="main-bottom-nav-slot">
-        <nav id="bottom-nav" class="bottom-nav">
-          <div class="logs-pill">Logs</div>
+      <!-- Bottom Navigation Bar on Main Screen -->
+      <nav id="main-bottom-nav" class="bottom-nav">
+        <div class="logs-pill">Logs</div>
 
-          <button id="nav-dashboard" class="nav-item" onclick="switchTab('dashboard')">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="7" height="9"></rect>
-              <rect x="14" y="3" width="7" height="5"></rect>
-              <rect x="14" y="12" width="7" height="9"></rect>
-              <rect x="3" y="16" width="7" height="5"></rect>
-            </svg>
-            <span>Dashboard</span>
-          </button>
+        <button id="nav-dashboard" class="nav-item" onclick="switchTab('dashboard')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9"></rect>
+            <rect x="14" y="3" width="7" height="5"></rect>
+            <rect x="14" y="12" width="7" height="9"></rect>
+            <rect x="3" y="16" width="7" height="5"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
 
-          <button id="nav-new" class="nav-item active" onclick="switchTab('new')">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="4" y="3" width="16" height="18" rx="2"></rect>
-              <line x1="8" y1="8" x2="16" y2="8"></line>
-              <line x1="8" y1="12" x2="16" y2="12"></line>
-              <line x1="8" y1="16" x2="12" y2="16"></line>
-            </svg>
-            <span>New Transaction</span>
-          </button>
+        <button id="nav-new" class="nav-item active" onclick="switchTab('new')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+            <line x1="8" y1="8" x2="16" y2="8"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+            <line x1="8" y1="16" x2="12" y2="16"></line>
+          </svg>
+          <span>New Transaction</span>
+        </button>
 
-          <button id="nav-history" class="nav-item" onclick="switchTab('history')">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9"></circle>
-              <polyline points="12 7 12 12 15 14"></polyline>
-            </svg>
-            <span>History</span>
-          </button>
-        </nav>
-      </div>
+        <button id="nav-history" class="nav-item" onclick="switchTab('history')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 14"></polyline>
+          </svg>
+          <span>History</span>
+        </button>
+      </nav>
 
       <!-- ==================== 4. FUEL DISPENSE CONFIRM MODAL ==================== -->
       <div id="confirm-modal" class="modal-overlay">
@@ -1631,17 +1659,15 @@
     let selectedRecordIdForStatus = null;
     let selectedCredType = "username";
 
-    function attachBottomNavTo(target) {
-      const nav = document.getElementById("bottom-nav");
-      const accSlot = document.getElementById("account-bottom-nav-slot");
-      const mainSlot = document.getElementById("main-bottom-nav-slot");
-
-      if (target === "account" && currentRole === "owner") {
-        accSlot.style.display = "block";
-        accSlot.appendChild(nav);
+    function syncOwnerNavVisibility() {
+      const accOwnerNav = document.getElementById("acc-owner-nav");
+      const mainNav = document.getElementById("main-bottom-nav");
+      if (currentRole === "owner") {
+        accOwnerNav.style.display = "flex";
+        mainNav.style.display = "flex";
       } else {
-        accSlot.style.display = "none";
-        mainSlot.appendChild(nav);
+        accOwnerNav.style.display = "none";
+        mainNav.style.display = "flex";
       }
     }
 
@@ -1857,7 +1883,7 @@
         showToast("Aage barhne ke liye Terms & Conditions accept karna zaroori hai.");
         return;
       }
-      attachBottomNavTo("main");
+      syncOwnerNavVisibility();
       showScreen("account-screen");
     }
 
@@ -1866,13 +1892,13 @@
       document.getElementById("acc-role-badge").textContent = label;
       document.getElementById("main-role-badge").textContent = label;
       document.getElementById("nav-dashboard").style.display = currentRole === "owner" ? "flex" : "none";
-      attachBottomNavTo("main");
+      syncOwnerNavVisibility();
       refreshPaymentStrip();
     }
 
     function logout() {
       currentRole = null;
-      attachBottomNavTo("main");
+      syncOwnerNavVisibility();
       clearPaymentAccountFields();
       document.getElementById("username").value = "";
       document.getElementById("password").value = "";
@@ -1885,7 +1911,7 @@
     }
 
     function openAccountScreen() {
-      attachBottomNavTo("account");
+      syncOwnerNavVisibility();
       showScreen("account-screen");
     }
 
@@ -1925,13 +1951,11 @@
 
       paymentAccount = { holderName, walletType, accountNumber };
       refreshPaymentStrip();
-      attachBottomNavTo("main");
       showScreen("main-screen");
       openTokenDetailsView();
     }
 
     function openTokenDetailsView() {
-      attachBottomNavTo("main");
       document.getElementById("tab-dashboard").style.display = "none";
       document.getElementById("tab-transaction").style.display = "block";
       document.getElementById("tab-history").style.display = "none";
@@ -2091,7 +2115,6 @@
       const navHist = document.getElementById("nav-history");
 
       if (tab === "dashboard" && currentRole === "owner") {
-        attachBottomNavTo("main");
         showScreen("main-screen");
         dashTab.style.display = "block";
         txTab.style.display = "none";
@@ -2109,10 +2132,9 @@
         txTab.style.display = "none";
         histTab.style.display = "none";
         resetVerification();
-        attachBottomNavTo("account");
+        syncOwnerNavVisibility();
         showScreen("account-screen");
       } else {
-        attachBottomNavTo("main");
         showScreen("main-screen");
         dashTab.style.display = "none";
         txTab.style.display = "none";
