@@ -73,25 +73,26 @@
       display: flex;
     }
 
-    /* ==================== 1. SIGN IN ==================== */
-    #login-screen {
+    /* ==================== 1. SIGN IN & SIGN UP ==================== */
+    #login-screen, #signup-screen {
       background: linear-gradient(180deg, #163ba8 0%, #102c82 100%);
       color: #ffffff;
-      padding: 48px 26px 28px;
+      padding: 36px 26px 24px;
       justify-content: space-between;
+      overflow-y: auto;
     }
 
     .login-top {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: 24px;
+      margin-top: 12px;
     }
 
     .logo-wrapper {
-      width: 84px;
-      height: 92px;
-      margin-bottom: 18px;
+      width: 78px;
+      height: 86px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -104,20 +105,26 @@
       color: #ffffff;
     }
 
+    .app-subtitle {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
     .login-form {
       width: 100%;
-      margin-top: 34px;
+      margin-top: 24px;
     }
 
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 15px;
     }
 
     .form-group label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       color: #e2e8f0;
     }
 
@@ -129,7 +136,7 @@
 
     .login-input {
       width: 100%;
-      height: 48px;
+      height: 46px;
       border-radius: 10px;
       border: none;
       background: #ffffff;
@@ -157,15 +164,15 @@
 
     .btn-amber {
       width: 100%;
-      height: 50px;
+      height: 48px;
       background-color: var(--accent-amber);
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 8px;
       transition: background 0.2s, transform 0.1s;
       box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
     }
@@ -175,10 +182,28 @@
       background-color: var(--accent-amber-hover);
     }
 
+    .btn-outline-light {
+      width: 100%;
+      height: 46px;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background 0.2s;
+    }
+
+    .btn-outline-light:active {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
     .sms-link {
       display: block;
       text-align: center;
-      margin-top: 22px;
+      margin-top: 18px;
       font-size: 13.5px;
       color: #e2e8f0;
       text-decoration: none;
@@ -191,6 +216,7 @@
       font-size: 11px;
       color: rgba(255, 255, 255, 0.65);
       line-height: 1.5;
+      margin-top: 18px;
     }
 
     /* ==================== APP HEADER ==================== */
@@ -651,27 +677,10 @@
       line-height: 1.3;
     }
 
-    .dash-btn-primary {
-      background: var(--primary-blue);
-      color: #ffffff;
-    }
-
-    .dash-btn-amber {
-      background: var(--accent-amber);
-      color: #ffffff;
-    }
-
-    .dash-btn-soft {
-      background: #eef2ff;
-      color: var(--primary-blue);
-      border: 1px solid #c7d2fe;
-    }
-
-    .dash-btn-danger {
-      background: #fef2f2;
-      color: #dc2626;
-      border: 1px solid #fecaca;
-    }
+    .dash-btn-primary { background: var(--primary-blue); color: #ffffff; }
+    .dash-btn-amber { background: var(--accent-amber); color: #ffffff; }
+    .dash-btn-soft { background: #eef2ff; color: var(--primary-blue); border: 1px solid #c7d2fe; }
+    .dash-btn-danger { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
 
     /* ==================== MODALS ==================== */
     .modal-overlay {
@@ -720,22 +729,9 @@
       gap: 10px;
     }
 
-    .modal-row:last-of-type {
-      border-bottom: none;
-    }
-
-    .r-key {
-      color: #64748b;
-      font-weight: 500;
-      flex-shrink: 0;
-    }
-
-    .r-val {
-      color: #0f172a;
-      font-weight: 700;
-      text-align: right;
-      word-break: break-word;
-    }
+    .modal-row:last-of-type { border-bottom: none; }
+    .r-key { color: #64748b; font-weight: 500; flex-shrink: 0; }
+    .r-val { color: #0f172a; font-weight: 700; text-align: right; word-break: break-word; }
 
     .modal-actions {
       display: grid;
@@ -838,7 +834,7 @@
       pointer-events: none;
     }
 
-    /* ==================== OWNER HISTORY ==================== */
+    /* ==================== HISTORY CARDS ==================== */
     .owner-toolbar {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -935,22 +931,9 @@
       padding: 3px 0;
     }
 
-    .h-label {
-      color: #64748b;
-      font-weight: 500;
-    }
-
-    .h-val {
-      color: #1e293b;
-      font-weight: 700;
-    }
-
-    .h-tap-hint {
-      font-size: 11px;
-      color: var(--primary-blue);
-      font-weight: 600;
-      margin-top: 6px;
-    }
+    .h-label { color: #64748b; font-weight: 500; }
+    .h-val { color: #1e293b; font-weight: 700; }
+    .h-tap-hint { font-size: 11px; color: var(--primary-blue); font-weight: 600; margin-top: 6px; }
 
     .status-badge {
       font-size: 11px;
@@ -960,6 +943,7 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
+
     .status-Paid { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
     .status-Unpaid { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
     .status-Wrong { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
@@ -997,29 +981,6 @@
       cursor: pointer;
     }
 
-    .restricted-card {
-      background: #ffffff;
-      border: 1.5px solid #fecaca;
-      border-radius: 16px;
-      padding: 36px 22px;
-      text-align: center;
-      margin-top: 24px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-    }
-
-    .lock-circle {
-      width: 60px;
-      height: 60px;
-      background: #fef2f2;
-      color: #dc2626;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 14px;
-      border: 1.5px solid #fca5a5;
-    }
-
     .toast {
       position: absolute;
       top: 68px;
@@ -1040,9 +1001,7 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
     }
 
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
@@ -1052,1341 +1011,1536 @@
 </head>
 <body>
 
-  <div class="app-shell">
-    <div id="toast" class="toast">Notification</div>
+<div class="app-shell">
+  <div id="toast" class="toast">Notification</div>
 
-    <!-- ==================== 1. SIGN IN SCREEN ==================== -->
-    <div id="login-screen" class="screen active">
-      <div class="login-top">
-        <div class="logo-wrapper">
-          <svg width="78" height="86" viewBox="0 0 80 88" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M40 4L10 16V42C10 61.5 22.8 79.4 40 84C57.2 79.4 70 61.5 70 42V16L40 4Z" fill="#F1F5F9"/>
-            <path d="M40 9L15 19V42C15 59 25.8 74.5 40 78.8C54.2 74.5 65 59 65 42V19L40 9Z" fill="#E2E8F0"/>
-            <path d="M25 44C25 34.5 32.5 27 42 27C48.5 27 54 30.5 56.8 35.8" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M40 28C40 28 29 41.2 29 49C29 55.1 33.9 60 40 60C46.1 60 51 55.1 51 49C51 41.2 40 28 40 28Z" fill="#14369B"/>
-            <path d="M35.5 49.5C35.5 52.2 37.3 54.4 39.8 54.9" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
+  <!-- ==================== 1. SIGN IN SCREEN ==================== -->
+  <div id="login-screen" class="screen active">
+    <div class="login-top">
+      <div class="logo-wrapper">
+        <svg width="78" height="86" viewBox="0 0 80 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 4L10 16V42C10 61.5 22.8 79.4 40 84C57.2 79.4 70 61.5 70 42V16L40 4Z" fill="#F1F5F9"/>
+          <path d="M40 9L15 19V42C15 59 25.8 74.5 40 78.8C54.2 74.5 65 59 65 42V19L40 9Z" fill="#E2E8F0"/>
+          <path d="M25 44C25 34.5 32.5 27 42 27C48.5 27 54 30.5 56.8 35.8" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M40 28C40 28 29 41.2 29 49C29 55.1 33.9 60 40 60C46.1 60 51 55.1 51 49C51 41.2 40 28 40 28Z" fill="#14369B"/>
+          <path d="M35.5 49.5C35.5 52.2 37.3 54.4 39.8 54.9" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="app-title">National Fuel Pass</h1>
+      <div class="app-subtitle">Sign in to your account</div>
+
+      <form class="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-box">
+            <input type="text" id="username" class="login-input" placeholder="Enter your username" autocomplete="off" required />
+          </div>
         </div>
 
-        <h1 class="app-title">National Fuel Pass</h1>
-
-        <form class="login-form" onsubmit="handleLogin(event)">
-          <div class="form-group">
-            <label for="username">Username</label>
-            <div class="input-box">
-              <input type="text" id="username" class="login-input" placeholder="Enter your username" autocomplete="off" required />
-            </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-box">
+            <input type="password" id="password" class="login-input" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pwd" onclick="togglePassword()" aria-label="Toggle Password">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
           </div>
+        </div>
 
-          <div class="form-group">
-            <label for="password">Password</label>
-            <div class="input-box">
-              <input type="password" id="password" class="login-input" placeholder="Enter your password" required />
-              <button type="button" class="toggle-pwd" onclick="togglePassword()" aria-label="Toggle Password">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-                  <line x1="1" y1="1" x2="23" y2="23"/>
-                </svg>
-              </button>
-            </div>
-          </div>
+        <button type="submit" class="btn-amber">Sign In</button>
+        <button type="button" class="btn-outline-light" onclick="openSignupScreen()">Create New Client Account (Sign Up)</button>
+      </form>
 
-          <button type="submit" class="btn-amber">Sign In</button>
-        </form>
-
-        <a class="sms-link" onclick="showToast('Authorized Personnel Only')">No connection? Redeem via SMS</a>
-      </div>
-
-      <div class="login-footer">
-        <div>Government of Pakistan – Fuel Quota System</div>
-        <div>Ver 1.3.2</div>
-      </div>
+      <a class="sms-link" onclick="showToast('Authorized Personnel Only')">No connection? Redeem via SMS</a>
     </div>
 
-    <!-- ==================== 1B. CLIENT TERMS & CONDITIONS SCREEN ==================== -->
-    <div id="terms-screen" class="screen">
-      <header class="top-bar">
-        <div class="top-bar-left">
-          <span class="top-bar-title">Terms & Conditions</span>
-          <span class="role-pill">CLIENT</span>
+    <div class="login-footer">
+      <div>Government of Pakistan – Fuel Quota System</div>
+      <div>Ver 1.4.0</div>
+    </div>
+  </div>
+
+  <!-- ==================== 1A. CLIENT SIGN UP SCREEN ==================== -->
+  <div id="signup-screen" class="screen">
+    <div class="login-top">
+      <div class="logo-wrapper">
+        <svg width="72" height="80" viewBox="0 0 80 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 4L10 16V42C10 61.5 22.8 79.4 40 84C57.2 79.4 70 61.5 70 42V16L40 4Z" fill="#F1F5F9"/>
+          <path d="M40 9L15 19V42C15 59 25.8 74.5 40 78.8C54.2 74.5 65 59 65 42V19L40 9Z" fill="#E2E8F0"/>
+          <path d="M25 44C25 34.5 32.5 27 42 27C48.5 27 54 30.5 56.8 35.8" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M40 28C40 28 29 41.2 29 49C29 55.1 33.9 60 40 60C46.1 60 51 55.1 51 49C51 41.2 40 28 40 28Z" fill="#14369B"/>
+          <path d="M35.5 49.5C35.5 52.2 37.3 54.4 39.8 54.9" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="app-title">Client Registration</h1>
+      <div class="app-subtitle">Apna naya Client account banayein</div>
+
+      <form class="login-form" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label for="signup-fullname">Full Name</label>
+          <div class="input-box">
+            <input type="text" id="signup-fullname" class="login-input" placeholder="e.g., Muhammad Usman" autocomplete="off" required />
+          </div>
         </div>
+
+        <div class="form-group">
+          <label for="signup-username">New Username</label>
+          <div class="input-box">
+            <input type="text" id="signup-username" class="login-input" placeholder="Choose a unique username" autocomplete="off" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <div class="input-box">
+            <input type="password" id="signup-password" class="login-input" placeholder="Create password (min 4 chars)" required />
+          </div>
+        </div>
+
+        <button type="submit" id="btn-signup-submit" class="btn-amber">Create Account</button>
+        <button type="button" class="btn-outline-light" onclick="showScreen('login-screen')">Back to Sign In</button>
+      </form>
+    </div>
+
+    <div class="login-footer">
+      <div>Government of Pakistan – Fuel Quota System</div>
+      <div>Client Portal Registration</div>
+    </div>
+  </div>
+
+  <!-- ==================== 1B. CLIENT TERMS & CONDITIONS SCREEN ==================== -->
+  <div id="terms-screen" class="screen">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <span class="top-bar-title">Terms & Conditions</span>
+        <span class="role-pill">CLIENT</span>
+      </div>
+      <button class="header-btn" onclick="logout()">Sign Out</button>
+    </header>
+
+    <div class="scroll-content">
+      <div class="card">
+        <div class="tc-heading">Client Terms & Conditions</div>
+        <ul class="tc-list">
+          <li class="tc-item">
+            <span class="tc-code">1(a)</span>
+            Per Token Rate 450 Hai, Waqt k sath is main tabdili bhi ho skti hai. Final rate apko Token page pe nazar aye ga.
+          </li>
+          <li class="tc-item">
+            <span class="tc-code">1(b)</span>
+            Token Hamen submit kerne k bad apko 72 hours tak wait kerna per skta h q k rush aor burden ki waja se Token ko verify kerna aor Payment kerne main Time lag jata h.
+          </li>
+          <li class="tc-item">
+            <span class="tc-code">1(c)</span>
+            Agr ap baar baar ghalat token information den gy ya expired token den gay to apka easypaisa/jazzcash account block ker dia jaye ga.
+          </li>
+          <li class="tc-item">
+            <span class="tc-code">1(d)</span>
+            Agr ap token hamen bhi sale kren gay aor kisi aor ko bhi sale kren gay to bhi apko block ker dia jaye ga.
+          </li>
+          <li class="tc-item">
+            <span class="tc-code">1(e)</span>
+            Hamesha Token submit kerne se pehle final rates aor Token Details, bank info verify ker len, q k submit hone k baad ap usko change nahi ker skty, na he same Token dobara sent ker skty hn.
+          </li>
+          <li class="tc-item">
+            <span class="tc-code">1(f)</span>
+            Payment apke diye gaye payment method k through he send ki jaye gi. Kisi aor method k ham jawabdaar nahi hain. Is liye send kerne se pehle apni sahi details put kren.
+          </li>
+          <li class="tc-item">
+            <span class="tc-code">1(g)</span>
+            Zayada rash ki waja se Tokens payment count 5 pe ki jaye gi.
+          </li>
+        </ul>
+
+        <label class="tc-check-row" for="tc-agree-checkbox">
+          <input type="checkbox" id="tc-agree-checkbox" />
+          <span>Main ne tamam Terms & Conditions parh li hain aur mujhe manzoor hain.</span>
+        </label>
+      </div>
+
+      <button type="button" class="btn-amber" onclick="acceptTermsAndProceed()">
+        Accept & Continue
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 2. PAYMENT ACCOUNT DETAILS SCREEN ==================== -->
+  <div id="account-screen" class="screen">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <span class="top-bar-title">Payment Account Details</span>
+        <span id="acc-role-badge" class="role-pill">CLIENT</span>
+      </div>
+      <button class="header-btn" onclick="logout()">Sign Out</button>
+    </header>
+
+    <div class="scroll-content">
+      <div class="card">
+        <div class="badge-row" style="margin-bottom: 12px;">
+          <span class="valid-badge" style="background:#eef2ff; border-color:#c7d2fe; color:#14369b;">EASYPAISA / JAZZCASH PAYMENT INFO</span>
+        </div>
+
+        <div class="field-label">ACCOUNT HOLDER NAME</div>
+        <div class="field-hint">Payment account holder ka naam likhein</div>
+        <input
+          type="text"
+          id="acc-holder-name"
+          class="app-input"
+          placeholder="e.g., Muhammad Asim"
+          autocomplete="off"
+        />
+
+        <div class="divider"></div>
+
+        <div class="field-label">ACCOUNT TYPE</div>
+        <div class="field-hint">EasyPaisa, JazzCash ya Wallet select karein</div>
+        <select id="acc-wallet-type" class="app-select">
+          <option value="EasyPaisa">EasyPaisa</option>
+          <option value="JazzCash">JazzCash</option>
+          <option value="SadaPay">SadaPay</option>
+          <option value="NayaPay">NayaPay</option>
+          <option value="UPaisa">UPaisa</option>
+          <option value="Bank Account">Bank Account</option>
+        </select>
+
+        <div class="divider"></div>
+
+        <div class="field-label">ACCOUNT NUMBER (03xxxxxxxxx)</div>
+        <div class="field-hint">Sirf 11 hindsy (03xxxxxxxxx format)</div>
+        <input
+          type="tel"
+          id="acc-number"
+          class="app-input"
+          maxlength="11"
+          inputmode="numeric"
+          placeholder="03xxxxxxxxx"
+          autocomplete="off"
+          oninput="this.value = this.value.replace(/\D/g, '').slice(0, 11);"
+        />
+      </div>
+
+      <button type="button" id="btn-save-account" class="btn-amber" onclick="saveAccountAndProceed()">
+        Continue to Token Details
+      </button>
+    </div>
+
+    <!-- Bottom Nav on Payment Account Screen -->
+    <nav id="acc-bottom-nav" class="bottom-nav">
+      <div class="logs-pill">Logs</div>
+      <button id="acc-nav-dashboard" type="button" class="nav-item" onclick="switchTab('dashboard')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="9"></rect>
+          <rect x="14" y="3" width="7" height="5"></rect>
+          <rect x="14" y="12" width="7" height="9"></rect>
+          <rect x="3" y="16" width="7" height="5"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="nav-item active" onclick="switchTab('new')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+          <line x1="8" y1="8" x2="16" y2="8"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+          <line x1="8" y1="16" x2="12" y2="16"></line>
+        </svg>
+        <span>New Transaction</span>
+      </button>
+      <button type="button" class="nav-item" onclick="switchTab('history')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15 14"></polyline>
+        </svg>
+        <span>History</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== 3. MAIN APP SCREEN ==================== -->
+  <div id="main-screen" class="screen">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <span id="header-title" class="top-bar-title">Dashboard</span>
+        <span id="main-role-badge" class="role-pill">OWNER</span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-edit-acc" class="header-btn" onclick="openAccountScreen()">Payment Acc</button>
         <button class="header-btn" onclick="logout()">Sign Out</button>
-      </header>
-
-      <div class="scroll-content">
-        <div class="card">
-          <div class="tc-heading">Client Terms & Conditions</div>
-
-          <ul class="tc-list">
-            <li class="tc-item">
-              <span class="tc-code">1(a)</span>
-              Per Token Rate 450 Hai, Waqt k sath is main tabdili bhi ho skti hai. Final rate apko Token page pe nazar aye ga.
-            </li>
-            <li class="tc-item">
-              <span class="tc-code">1(b)</span>
-              Token Hamen submit kerne k bad apko 72 hours tak wait kerna per skta h q k rush aor burden ki waja se Token ko verify kerna aor Payment kerne main Time lag jata h.
-            </li>
-            <li class="tc-item">
-              <span class="tc-code">1(c)</span>
-              Agr ap baar baar ghalat token information den gy ya expired token den gay to apka easypaisa/jazzcash account block ker dia jaye ga.
-            </li>
-            <li class="tc-item">
-              <span class="tc-code">1(d)</span>
-              Agr ap token hamen bhi sale kren gay aor kisi aor ko bhi sale kren gay to bhi apko block ker dia jaye ga.
-            </li>
-            <li class="tc-item">
-              <span class="tc-code">1(e)</span>
-              Hamesha Token submit kerne se pehle final rates aor Token Details, bank info verify ker len, q k submit hone k baad ap usko change nahi ker skty, na he same Token dobara sent ker skty hn.
-            </li>
-            <li class="tc-item">
-              <span class="tc-code">1(f)</span>
-              Payment apke diye gaye payment method k through he send ki jaye gi. Kisi aor method k ham jawabdaar nahi hain. Is liye send kerne se pehle apni sahi details put kren.
-            </li>
-          </ul>
-
-          <label class="tc-check-row" for="tc-agree-checkbox">
-            <input type="checkbox" id="tc-agree-checkbox" />
-            <span>Main ne tamam Terms & Conditions parh li hain aur mujhe manzoor hain.</span>
-          </label>
-        </div>
-
-        <button type="button" class="btn-amber" onclick="acceptTermsAndProceed()">
-          Accept & Continue
-        </button>
       </div>
-    </div>
+    </header>
 
-    <!-- ==================== 2. PAYMENT ACCOUNT DETAILS SCREEN ==================== -->
-    <div id="account-screen" class="screen">
-      <header class="top-bar">
-        <div class="top-bar-left">
-          <span class="top-bar-title">Payment Account Details</span>
-          <span id="acc-role-badge" class="role-pill">CLIENT</span>
+    <!-- TAB 0: OWNER DASHBOARD -->
+    <div id="tab-dashboard" class="scroll-content" style="display: none;">
+      <div class="dash-earning-grid">
+        <div class="earning-box">
+          <div class="earning-label">Total Earning</div>
+          <div id="dash-total-earning" class="earning-amount">Rs. 0</div>
+          <div class="earning-sub">Paid Tokens × 500</div>
         </div>
-        <button class="header-btn" onclick="logout()">Sign Out</button>
-      </header>
-
-      <div class="scroll-content">
-        <div class="card">
-          <div class="badge-row" style="margin-bottom: 12px;">
-            <span class="valid-badge" style="background:#eef2ff; border-color:#c7d2fe; color:#14369b;">EASYPAISA / JAZZCASH PAYMENT INFO</span>
-          </div>
-
-          <div class="field-label">ACCOUNT HOLDER NAME</div>
-          <div class="field-hint">Payment account holder ka naam likhein</div>
-          <input
-            type="text"
-            id="acc-holder-name"
-            class="app-input"
-            placeholder="e.g., Muhammad Asim"
-            autocomplete="off"
-          />
-
-          <div class="divider"></div>
-
-          <div class="field-label">ACCOUNT TYPE</div>
-          <div class="field-hint">EasyPaisa, JazzCash ya Wallet select karein</div>
-          <select id="acc-wallet-type" class="app-select">
-            <option value="EasyPaisa">EasyPaisa</option>
-            <option value="JazzCash">JazzCash</option>
-            <option value="SadaPay">SadaPay</option>
-            <option value="NayaPay">NayaPay</option>
-            <option value="UPaisa">UPaisa</option>
-            <option value="Bank Account">Bank Account</option>
-          </select>
-
-          <div class="divider"></div>
-
-          <div class="field-label">ACCOUNT NUMBER (03xxxxxxxxx)</div>
-          <div class="field-hint">Sirf 11 hindsy (03xxxxxxxxx format)</div>
-          <input
-            type="tel"
-            id="acc-number"
-            class="app-input"
-            maxlength="11"
-            inputmode="numeric"
-            placeholder="03xxxxxxxxx"
-            autocomplete="off"
-            oninput="this.value = this.value.replace(/\D/g, '').slice(0, 11);"
-          />
-        </div>
-
-        <button type="button" id="btn-save-account" class="btn-amber" onclick="saveAccountAndProceed()">
-          Continue to Token Details
-        </button>
-      </div>
-
-      <!-- Bottom Nav for Owner on Payment Account Screen -->
-      <nav id="acc-owner-nav" class="bottom-nav" style="display: none;">
-        <div class="logs-pill">Logs</div>
-
-        <button type="button" class="nav-item" onclick="switchTab('dashboard')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="7" height="9"></rect>
-            <rect x="14" y="3" width="7" height="5"></rect>
-            <rect x="14" y="12" width="7" height="9"></rect>
-            <rect x="3" y="16" width="7" height="5"></rect>
-          </svg>
-          <span>Dashboard</span>
-        </button>
-
-        <button type="button" class="nav-item active" onclick="switchTab('new')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="4" y="3" width="16" height="18" rx="2"></rect>
-            <line x1="8" y1="8" x2="16" y2="8"></line>
-            <line x1="8" y1="12" x2="16" y2="12"></line>
-            <line x1="8" y1="16" x2="12" y2="16"></line>
-          </svg>
-          <span>New Transaction</span>
-        </button>
-
-        <button type="button" class="nav-item" onclick="switchTab('history')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9"></circle>
-            <polyline points="12 7 12 12 15 14"></polyline>
-          </svg>
-          <span>History</span>
-        </button>
-      </nav>
-    </div>
-
-    <!-- ==================== 3. MAIN APP SCREEN ==================== -->
-    <div id="main-screen" class="screen">
-      <header class="top-bar">
-        <div class="top-bar-left">
-          <span id="header-title" class="top-bar-title">Dashboard</span>
-          <span id="main-role-badge" class="role-pill">OWNER</span>
-        </div>
-        <div class="header-actions">
-          <button id="btn-edit-acc" class="header-btn" onclick="openAccountScreen()">Payment Acc</button>
-          <button class="header-btn" onclick="logout()">Sign Out</button>
-        </div>
-      </header>
-
-      <!-- TAB 0: OWNER DASHBOARD -->
-      <div id="tab-dashboard" class="scroll-content" style="display: none;">
-        <div class="dash-earning-grid">
-          <div class="earning-box">
-            <div class="earning-label">Total Earning</div>
-            <div id="dash-total-earning" class="earning-amount">Rs. 0</div>
-            <div class="earning-sub">Paid Tokens × 500</div>
-          </div>
-          <div class="earning-box today">
-            <div class="earning-label">Earning Today</div>
-            <div id="dash-today-earning" class="earning-amount">Rs. 0</div>
-            <div class="earning-sub">Today Paid × 500</div>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-title">Total Tokens Count</div>
-            <div id="dash-total-tokens" class="stat-num">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-title">Total Unpaid Tokens</div>
-            <div id="dash-unpaid-tokens" class="stat-num unpaid">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-title">Total Paid Tokens</div>
-            <div id="dash-paid-tokens" class="stat-num paid">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-title">Total Wrong Tokens</div>
-            <div id="dash-wrong-tokens" class="stat-num wrong">0</div>
-          </div>
-        </div>
-
-        <div class="card" style="padding: 14px;">
-          <div class="field-label" style="margin-bottom: 10px;">QUICK CONTROLS</div>
-          <div class="dash-actions-grid">
-            <button type="button" class="dash-btn dash-btn-amber" onclick="switchTab('new')">
-              New Token Entry
-            </button>
-            <button type="button" class="dash-btn dash-btn-primary" onclick="switchTab('history')">
-              History
-            </button>
-            <button type="button" class="dash-btn dash-btn-soft" onclick="openClientCredModal()">
-              Change Username / Password
-            </button>
-            <button type="button" class="dash-btn dash-btn-danger" onclick="resetAllRecords()">
-              Reset All
-            </button>
-          </div>
+        <div class="earning-box today">
+          <div class="earning-label">Earning Today</div>
+          <div id="dash-today-earning" class="earning-amount">Rs. 0</div>
+          <div class="earning-sub">Today Paid × 500</div>
         </div>
       </div>
 
-      <!-- TAB 1: NEW TRANSACTION (Token Details & Fuel Dispense) -->
-      <div id="tab-transaction" class="scroll-content" style="display: none;">
-        <div id="operator-strip" class="operator-strip">
-          <div>
-            <div style="font-size: 10.5px; color: #475569;">Payment Holder:</div>
-            <div id="strip-name" class="op-name">-</div>
-          </div>
-          <div id="strip-wallet" class="op-wallet">-</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-title">Total Tokens Count</div>
+          <div id="dash-total-tokens" class="stat-num">0</div>
         </div>
-
-        <div class="rate-banner">
-          Current Token Rate: Rs. 450 / Token
+        <div class="stat-card">
+          <div class="stat-title">Total Unpaid Tokens</div>
+          <div id="dash-unpaid-tokens" class="stat-num unpaid">0</div>
         </div>
-
-        <div id="client-success-banner" class="client-done-banner">
-          <div style="font-size: 16px; font-weight: 800; color: #15803d; margin-bottom: 4px;">
-            Fuel Dispensed Successfully!
-          </div>
-          <div style="font-size: 12.5px; color: #166534;">
-            Fuel dispense record database mein save ho chuka hai.
-          </div>
+        <div class="stat-card">
+          <div class="stat-title">Total Paid Tokens</div>
+          <div id="dash-paid-tokens" class="stat-num paid">0</div>
         </div>
-
-        <div id="verify-section">
-          <div class="card">
-            <div class="field-label">VEHICLE PLATE NUMBER</div>
-            <div class="field-hint">Enter your plate number (e.g., LEA-7234)</div>
-            <input
-              type="text"
-              id="plate-input"
-              class="app-input"
-              placeholder="e.g., ASR-291"
-              oninput="this.value = this.value.toUpperCase(); resetVerification();"
-            />
-
-            <div class="divider"></div>
-
-            <div class="field-label">TOKEN NUMBER</div>
-            <div class="field-hint">Sirf 10 hindsy (10 digits exact)</div>
-            <div class="token-row">
-              <input
-                type="text"
-                id="token-input"
-                class="app-input"
-                maxlength="10"
-                inputmode="numeric"
-                placeholder="10-digit token"
-                oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10); resetVerification();"
-              />
-              <button type="button" id="btn-verify" class="btn-verify" onclick="verifyToken()">Verify</button>
-            </div>
-          </div>
-
-          <div id="claimed-alert" class="claimed-alert-card">
-            <div class="claimed-badge">ALREADY CLAIMED</div>
-            <div class="claimed-msg">Apka dia gaya token pehle he claim ker lia ja chuka hai.</div>
-          </div>
-
-          <div id="valid-token-card" class="card valid-card">
-            <div class="badge-row">
-              <span class="valid-badge">VALID TOKEN</span>
-            </div>
-
-            <div class="info-row border-b">
-              <span class="info-label">Token Number</span>
-              <span id="res-token" class="info-val-bold">-</span>
-            </div>
-
-            <div class="info-row border-b">
-              <span class="info-label">Token Rate</span>
-              <span id="res-rate" class="info-val-bold">Rs. 450</span>
-            </div>
-
-            <div class="info-row border-b">
-              <span class="info-label">Reserved</span>
-              <span id="res-liters" class="info-val-blue">5.0 L</span>
-            </div>
-
-            <div class="info-row">
-              <span class="info-label">CNIC</span>
-              <span id="res-cnic" class="info-val-bold">6110177426657</span>
-            </div>
-          </div>
-
-          <div id="dispense-cta" class="dispense-btn-wrap">
-            <button type="button" id="btn-dispense-confirm" class="btn-amber" onclick="openConfirmModal()">Fuel Dispense</button>
-          </div>
+        <div class="stat-card">
+          <div class="stat-title">Total Wrong Tokens</div>
+          <div id="dash-wrong-tokens" class="stat-num wrong">0</div>
         </div>
       </div>
 
-      <!-- TAB 2: HISTORY -->
-      <div id="tab-history" class="scroll-content" style="display: none;">
-        <div id="client-history-blocked" class="restricted-card" style="display: none;">
-          <div class="lock-circle">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-          </div>
-          <div style="font-size: 16px; font-weight: 800; color: #991b1b; line-height: 1.5;">
-            You are using Client account right now. You can't view history.
-          </div>
-        </div>
-
-        <div id="owner-history-panel" style="display: none;">
-          <div class="owner-toolbar">
-            <button type="button" class="btn-cred-manage" onclick="openClientCredModal()">
-              Change Client User / Pass
-            </button>
-            <button type="button" class="btn-reset-all" onclick="resetAllRecords()">
-              Reset All
-            </button>
-          </div>
-
-          <div class="history-header-bar">
-            <div class="field-label" style="margin: 0;">ALL POSTED TOKENS (NEWEST TOP)</div>
-            <span id="history-count" class="history-count-badge">0 Records</span>
-          </div>
-          <div id="history-list"></div>
-        </div>
-      </div>
-
-      <!-- Bottom Navigation Bar on Main Screen -->
-      <nav id="main-bottom-nav" class="bottom-nav">
-        <div class="logs-pill">Logs</div>
-
-        <button id="nav-dashboard" class="nav-item" onclick="switchTab('dashboard')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="7" height="9"></rect>
-            <rect x="14" y="3" width="7" height="5"></rect>
-            <rect x="14" y="12" width="7" height="9"></rect>
-            <rect x="3" y="16" width="7" height="5"></rect>
-          </svg>
-          <span>Dashboard</span>
-        </button>
-
-        <button id="nav-new" class="nav-item active" onclick="switchTab('new')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="4" y="3" width="16" height="18" rx="2"></rect>
-            <line x1="8" y1="8" x2="16" y2="8"></line>
-            <line x1="8" y1="12" x2="16" y2="12"></line>
-            <line x1="8" y1="16" x2="12" y2="16"></line>
-          </svg>
-          <span>New Transaction</span>
-        </button>
-
-        <button id="nav-history" class="nav-item" onclick="switchTab('history')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9"></circle>
-            <polyline points="12 7 12 12 15 14"></polyline>
-          </svg>
-          <span>History</span>
-        </button>
-      </nav>
-
-      <!-- ==================== 4. FUEL DISPENSE CONFIRM MODAL ==================== -->
-      <div id="confirm-modal" class="modal-overlay">
-        <div class="modal-box">
-          <div class="modal-title">Fuel Dispense</div>
-
-          <div class="modal-row">
-            <span class="r-key">Vehicle</span>
-            <span id="mod-vehicle" class="r-val">-</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Token</span>
-            <span id="mod-token" class="r-val">-</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Token Rate</span>
-            <span id="mod-rate" class="r-val">Rs. 450</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Account Holder</span>
-            <span id="mod-holder" class="r-val">-</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Account Type</span>
-            <span id="mod-wtype" class="r-val">-</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Account Number</span>
-            <span id="mod-wnum" class="r-val">-</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Dispensing</span>
-            <span id="mod-dispensing" class="r-val">5.0 L</span>
-          </div>
-
-          <div class="modal-actions">
-            <button type="button" class="btn-cancel" onclick="closeConfirmModal()">Cancel</button>
-            <button type="button" class="btn-confirm" onclick="confirmDispensing()">Confirm</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ==================== 5. CHANGE STATUS MODAL ==================== -->
-      <div id="status-modal" class="modal-overlay">
-        <div class="modal-box">
-          <div class="modal-title">Change Token Status</div>
-
-          <div style="font-size: 13px; color: #64748b; margin-bottom: 10px; text-align: center;">
-            Token: <strong id="status-modal-token" style="color: #0f172a;">-</strong>
-          </div>
-
-          <div class="field-label">SELECT NEW STATUS</div>
-          <select id="status-select-dropdown" class="app-select" style="margin-top: 6px;">
-            <option value="Paid">Paid</option>
-            <option value="Unpaid">Unpaid</option>
-            <option value="Wrong">Wrong</option>
-            <option value="Fake">Fake</option>
-            <option value="Expired">Expired</option>
-          </select>
-
-          <div class="modal-actions">
-            <button type="button" class="btn-cancel" onclick="closeStatusModal()">Cancel</button>
-            <button type="button" class="btn-confirm" onclick="applyStatusChange()">Update</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ==================== 6. FULL TRANSACTION DETAILS MODAL ==================== -->
-      <div id="detail-modal" class="modal-overlay">
-        <div class="modal-box">
-          <div class="modal-title">Full Transaction Details</div>
-
-          <div class="modal-row">
-            <span class="r-key">Status</span>
-            <span id="det-status" class="status-badge status-Unpaid">Unpaid</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Record ID</span>
-            <span id="det-id" class="r-val">-</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Vehicle Number</span>
-            <span id="det-plate" class="r-val">-</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Token Number</span>
-            <span id="det-token" class="r-val" style="color:#14369b;">-</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Account Holder</span>
-            <span id="det-holder" class="r-val">-</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Account Type</span>
-            <span id="det-wtype" class="r-val">-</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Account Number</span>
-            <span id="det-wnum" class="r-val">-</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Fuel Volume</span>
-            <span id="det-volume" class="r-val">-</span>
-          </div>
-          <div class="modal-row">
-            <span class="r-key">Date & Time</span>
-            <span id="det-time" class="r-val">-</span>
-          </div>
-
-          <button type="button" class="btn-verify" style="width: 100%; margin-top: 16px;" onclick="closeDetailModal()">
-            Close
+      <div class="card" style="padding: 14px;">
+        <div class="field-label" style="margin-bottom: 10px;">QUICK CONTROLS</div>
+        <div class="dash-actions-grid">
+          <button type="button" class="dash-btn dash-btn-amber" onclick="switchTab('new')">
+            New Token Entry
+          </button>
+          <button type="button" class="dash-btn dash-btn-primary" onclick="switchTab('history')">
+            History
+          </button>
+          <button type="button" class="dash-btn dash-btn-soft" onclick="openClientCredModal()">
+            Change Username / Password
+          </button>
+          <button type="button" class="dash-btn dash-btn-danger" onclick="resetAllRecords()">
+            Reset All
           </button>
         </div>
       </div>
+    </div>
 
-      <!-- ==================== 7. CHANGE CLIENT USERNAME / PASSWORD MODAL ==================== -->
-      <div id="client-cred-modal" class="modal-overlay">
-        <div class="modal-box">
-          <div class="modal-title">Update Client Credentials</div>
+    <!-- TAB 1: NEW TRANSACTION (Token Details & Fuel Dispense) -->
+    <div id="tab-transaction" class="scroll-content" style="display: none;">
+      <div id="operator-strip" class="operator-strip">
+        <div>
+          <div style="font-size: 10.5px; color: #475569;">Payment Holder:</div>
+          <div id="strip-name" class="op-name">-</div>
+        </div>
+        <div id="strip-wallet" class="op-wallet">-</div>
+      </div>
 
-          <div class="field-label" style="margin-bottom: 8px;">CHOOSE FIELD TO UPDATE</div>
-          <div class="choice-grid">
-            <button type="button" id="choice-user-btn" class="choice-btn active" onclick="selectCredType('username')">
-              Username
-            </button>
-            <button type="button" id="choice-pass-btn" class="choice-btn" onclick="selectCredType('password')">
-              Password
-            </button>
-          </div>
+      <div class="rate-banner">
+        Current Token Rate: Rs. 450 / Token
+      </div>
 
-          <div id="cred-input-wrap">
-            <label id="cred-field-label" class="field-label" for="new-cred-input">NEW CLIENT USERNAME</label>
+      <div id="client-success-banner" class="client-done-banner">
+        <div style="font-size: 16px; font-weight: 800; color: #15803d; margin-bottom: 4px;">
+          Fuel Dispensed Successfully!
+        </div>
+        <div style="font-size: 12.5px; color: #166534;">
+          Token record save ho chuka hai. Aap History tab mein apna status check kar sakte hain.
+        </div>
+      </div>
+
+      <div id="verify-section">
+        <div class="card">
+          <div class="field-label">VEHICLE PLATE NUMBER</div>
+          <div class="field-hint">Enter your plate number (e.g., LEA-7234)</div>
+          <input
+            type="text"
+            id="plate-input"
+            class="app-input"
+            placeholder="e.g., ASR-291"
+            oninput="this.value = this.value.toUpperCase(); resetVerification();"
+          />
+
+          <div class="divider"></div>
+
+          <div class="field-label">TOKEN NUMBER</div>
+          <div class="field-hint">Sirf 10 hindsy (10 digits exact)</div>
+          <div class="token-row">
             <input
               type="text"
-              id="new-cred-input"
+              id="token-input"
               class="app-input"
-              style="margin-top: 6px;"
-              placeholder="Enter new client username"
-              autocomplete="off"
+              maxlength="10"
+              inputmode="numeric"
+              placeholder="10-digit token"
+              oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10); resetVerification();"
             />
-          </div>
-
-          <div class="modal-actions">
-            <button type="button" class="btn-cancel" onclick="closeClientCredModal()">Cancel</button>
-            <button type="button" class="btn-confirm" onclick="saveClientCredential()">Save</button>
+            <button type="button" id="btn-verify" class="btn-verify" onclick="verifyToken()">Verify</button>
           </div>
         </div>
+
+        <div id="claimed-alert" class="claimed-alert-card">
+          <div class="claimed-badge">ALREADY CLAIMED</div>
+          <div class="claimed-msg">Apka dia gaya token pehle he claim ker lia ja chuka hai.</div>
+        </div>
+
+        <div id="valid-token-card" class="card valid-card">
+          <div class="badge-row">
+            <span class="valid-badge">VALID TOKEN</span>
+          </div>
+          <div class="info-row border-b">
+            <span class="info-label">Token Number</span>
+            <span id="res-token" class="info-val-bold">-</span>
+          </div>
+          <div class="info-row border-b">
+            <span class="info-label">Token Rate</span>
+            <span id="res-rate" class="info-val-bold">Rs. 450</span>
+          </div>
+          <div class="info-row border-b">
+            <span class="info-label">Reserved</span>
+            <span id="res-liters" class="info-val-blue">5.0 L</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">CNIC</span>
+            <span id="res-cnic" class="info-val-bold">6110177426657</span>
+          </div>
+        </div>
+
+        <div id="dispense-cta" class="dispense-btn-wrap">
+          <button type="button" id="btn-dispense-confirm" class="btn-amber" onclick="openConfirmModal()">Fuel Dispense</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: HISTORY (OWNER + CLIENT OWN TOKENS) -->
+    <div id="tab-history" class="scroll-content" style="display: none;">
+      <div id="owner-toolbar-wrap" class="owner-toolbar" style="display: none;">
+        <button type="button" class="btn-cred-manage" onclick="openClientCredModal()">
+          Change Client User / Pass
+        </button>
+        <button type="button" class="btn-reset-all" onclick="resetAllRecords()">
+          Reset All
+        </button>
+      </div>
+
+      <div class="history-header-bar">
+        <div id="history-heading-label" class="field-label" style="margin: 0;">ALL POSTED TOKENS (NEWEST TOP)</div>
+        <span id="history-count" class="history-count-badge">0 Records</span>
+      </div>
+
+      <div id="history-list"></div>
+    </div>
+
+    <!-- Bottom Navigation Bar on Main Screen -->
+    <nav id="main-bottom-nav" class="bottom-nav">
+      <div class="logs-pill">Logs</div>
+      <button id="nav-dashboard" class="nav-item" onclick="switchTab('dashboard')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="9"></rect>
+          <rect x="14" y="3" width="7" height="5"></rect>
+          <rect x="14" y="12" width="7" height="9"></rect>
+          <rect x="3" y="16" width="7" height="5"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </button>
+      <button id="nav-new" class="nav-item active" onclick="switchTab('new')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+          <line x1="8" y1="8" x2="16" y2="8"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+          <line x1="8" y1="16" x2="12" y2="16"></line>
+        </svg>
+        <span>New Transaction</span>
+      </button>
+      <button id="nav-history" class="nav-item" onclick="switchTab('history')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15 14"></polyline>
+        </svg>
+        <span>History</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== 4. FUEL DISPENSE CONFIRM MODAL ==================== -->
+  <div id="confirm-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Fuel Dispense</div>
+      <div class="modal-row">
+        <span class="r-key">Vehicle</span>
+        <span id="mod-vehicle" class="r-val">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Token</span>
+        <span id="mod-token" class="r-val">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Token Rate</span>
+        <span id="mod-rate" class="r-val">Rs. 450</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Account Holder</span>
+        <span id="mod-holder" class="r-val">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Account Type</span>
+        <span id="mod-wtype" class="r-val">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Account Number</span>
+        <span id="mod-wnum" class="r-val">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Dispensing</span>
+        <span id="mod-dispensing" class="r-val">5.0 L</span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeConfirmModal()">Cancel</button>
+        <button type="button" class="btn-confirm" onclick="confirmDispensing()">Confirm</button>
       </div>
     </div>
   </div>
 
-  <script>
-    const FIREBASE_DATABASE_URL = "https://nationalfuelpass-bb964-default-rtdb.firebaseio.com/";
+  <!-- ==================== 5. CHANGE STATUS MODAL (OWNER ONLY) ==================== -->
+  <div id="status-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Change Token Status</div>
+      <div style="font-size: 13px; color: #64748b; margin-bottom: 10px; text-align: center;">
+        Token: <strong id="status-modal-token" style="color: #0f172a;">-</strong>
+      </div>
+      <div class="field-label">SELECT NEW STATUS</div>
+      <select id="status-select-dropdown" class="app-select" style="margin-top: 6px;">
+        <option value="Paid">Paid</option>
+        <option value="Unpaid">Unpaid</option>
+        <option value="Wrong">Wrong</option>
+        <option value="Fake">Fake</option>
+        <option value="Expired">Expired</option>
+      </select>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeStatusModal()">Cancel</button>
+        <button type="button" class="btn-confirm" onclick="applyStatusChange()">Update</button>
+      </div>
+    </div>
+  </div>
 
-    const TOKEN_RATE_PER_TOKEN = 450;
-    const EARNING_RATE_PER_PAID_TOKEN = 500;
+  <!-- ==================== 6. FULL TRANSACTION DETAILS MODAL ==================== -->
+  <div id="detail-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Full Transaction Details</div>
+      <div class="modal-row">
+        <span class="r-key">Status</span>
+        <span id="det-status" class="status-badge status-Unpaid">Unpaid</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Submitted By</span>
+        <span id="det-user" class="r-val">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Record ID</span>
+        <span id="det-id" class="r-val">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Vehicle Number</span>
+        <span id="det-plate" class="r-val">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Token Number</span>
+        <span id="det-token" class="r-val" style="color:#14369b;">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Account Holder</span>
+        <span id="det-holder" class="r-val">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Account Type</span>
+        <span id="det-wtype" class="r-val">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Account Number</span>
+        <span id="det-wnum" class="r-val">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Fuel Volume</span>
+        <span id="det-volume" class="r-val">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Date & Time</span>
+        <span id="det-time" class="r-val">-</span>
+      </div>
+      <button type="button" class="btn-verify" style="width: 100%; margin-top: 16px;" onclick="closeDetailModal()">
+        Close
+      </button>
+    </div>
+  </div>
 
-    const DEFAULT_ACCOUNTS = {
-      owner: {
-        username: "ms_owner7254",
-        password: "mS&Moh7254"
-      },
-      client: {
-        username: "fuel_op8732",
-        password: "mSp2P4117"
-      }
-    };
+  <!-- ==================== 7. CHANGE CLIENT USERNAME / PASSWORD MODAL ==================== -->
+  <div id="client-cred-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Update Default Client Credentials</div>
+      <div class="field-label" style="margin-bottom: 8px;">CHOOSE FIELD TO UPDATE</div>
+      <div class="choice-grid">
+        <button type="button" id="choice-user-btn" class="choice-btn active" onclick="selectCredType('username')">
+          Username
+        </button>
+        <button type="button" id="choice-pass-btn" class="choice-btn" onclick="selectCredType('password')">
+          Password
+        </button>
+      </div>
+      <div id="cred-input-wrap">
+        <label id="cred-field-label" class="field-label" for="new-cred-input">NEW CLIENT USERNAME</label>
+        <input
+          type="text"
+          id="new-cred-input"
+          class="app-input"
+          style="margin-top: 6px;"
+          placeholder="Enter new client username"
+          autocomplete="off"
+        />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeClientCredModal()">Cancel</button>
+        <button type="button" class="btn-confirm" onclick="saveClientCredential()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
 
-    const LOCAL_HISTORY_KEY = "nfp_cloud_cache_history_v2";
-    const LOCAL_CREDS_KEY = "nfp_cloud_cache_creds_v2";
+<script>
+  const FIREBASE_DATABASE_URL = "https://nationalfuelpass-bb964-default-rtdb.firebaseio.com/";
+  const TOKEN_RATE_PER_TOKEN = 450;
+  const EARNING_RATE_PER_PAID_TOKEN = 500;
 
-    let clientCreds = {
-      username: DEFAULT_ACCOUNTS.client.username,
-      password: DEFAULT_ACCOUNTS.client.password
-    };
+  const DEFAULT_ACCOUNTS = {
+    owner: { username: "ms_owner7254", password: "mS&Moh7254" },
+    client: { username: "fuel_op8732", password: "mSp2P4117" }
+  };
 
-    let currentRole = null;
-    let paymentAccount = {
-      holderName: "",
-      walletType: "EasyPaisa",
-      accountNumber: ""
-    };
+  const LOCAL_HISTORY_KEY = "nfp_cloud_cache_history_v3";
+  const LOCAL_CREDS_KEY = "nfp_cloud_cache_creds_v3";
+  const LOCAL_REGISTERED_CLIENTS_KEY = "nfp_registered_clients_v1";
 
-    let activeTokenData = null;
-    let transactionHistory = [];
-    let selectedRecordIdForStatus = null;
-    let selectedCredType = "username";
+  let clientCreds = {
+    username: DEFAULT_ACCOUNTS.client.username,
+    password: DEFAULT_ACCOUNTS.client.password
+  };
 
-    function syncOwnerNavVisibility() {
-      const accOwnerNav = document.getElementById("acc-owner-nav");
-      const mainNav = document.getElementById("main-bottom-nav");
-      if (currentRole === "owner") {
-        accOwnerNav.style.display = "flex";
-        mainNav.style.display = "flex";
+  let registeredClients = [];
+  let currentRole = null;
+  let loggedInUsername = null;
+  let paymentAccount = { holderName: "", walletType: "EasyPaisa", accountNumber: "" };
+  let activeTokenData = null;
+  let transactionHistory = [];
+  let selectedRecordIdForStatus = null;
+  let selectedCredType = "username";
+
+  function syncNavVisibility() {
+    const accDashBtn = document.getElementById("acc-nav-dashboard");
+    const mainDashBtn = document.getElementById("nav-dashboard");
+    const isOwner = currentRole === "owner";
+    if (accDashBtn) accDashBtn.style.display = isOwner ? "flex" : "none";
+    if (mainDashBtn) mainDashBtn.style.display = isOwner ? "flex" : "none";
+  }
+
+  function isCloudEnabled() {
+    return FIREBASE_DATABASE_URL && FIREBASE_DATABASE_URL.startsWith("https://");
+  }
+
+  function getDbBaseUrl() {
+    return FIREBASE_DATABASE_URL.replace(/\/+$/, "");
+  }
+
+  function getTodayDateKey(ts = Date.now()) {
+    const d = new Date(ts);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // ==================== CLOUD DATABASE OPERATIONS ====================
+  async function fetchAllTransactionsFromCloud() {
+    if (!isCloudEnabled()) {
+      const cached = localStorage.getItem(LOCAL_HISTORY_KEY);
+      transactionHistory = cached ? JSON.parse(cached) : [];
+      return transactionHistory;
+    }
+    try {
+      const res = await fetch(`${getDbBaseUrl()}/transactions.json`);
+      if (!res.ok) throw new Error("Failed to fetch transactions");
+      const data = await res.json();
+      if (!data) {
+        transactionHistory = [];
       } else {
-        accOwnerNav.style.display = "none";
-        mainNav.style.display = "flex";
+        transactionHistory = Object.entries(data).map(([firebaseKey, val]) => ({
+          ...val,
+          firebaseKey
+        }));
       }
+      localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(transactionHistory));
+      return transactionHistory;
+    } catch (err) {
+      console.error("Cloud fetch error:", err);
+      const cached = localStorage.getItem(LOCAL_HISTORY_KEY);
+      transactionHistory = cached ? JSON.parse(cached) : [];
+      return transactionHistory;
     }
+  }
 
-    function isCloudEnabled() {
-      return FIREBASE_DATABASE_URL &&
-        FIREBASE_DATABASE_URL.startsWith("https://") &&
-        !FIREBASE_DATABASE_URL.includes("PASTE_YOUR_FIREBASE_DATABASE_URL_HERE");
+  async function pushTransactionToCloud(record) {
+    if (!isCloudEnabled()) {
+      transactionHistory.unshift(record);
+      localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(transactionHistory));
+      return record;
     }
+    const res = await fetch(`${getDbBaseUrl()}/transactions.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(record)
+    });
+    if (!res.ok) throw new Error("Failed to save transaction to cloud");
+    const created = await res.json();
+    const savedRecord = { ...record, firebaseKey: created.name };
+    transactionHistory.unshift(savedRecord);
+    localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(transactionHistory));
+    return savedRecord;
+  }
 
-    function getDbBaseUrl() {
-      return FIREBASE_DATABASE_URL.replace(/\/+$/, "");
-    }
+  async function patchTransactionStatusInCloud(item, newStatus) {
+    item.status = newStatus;
+    localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(transactionHistory));
+    if (!isCloudEnabled() || !item.firebaseKey) return;
+    await fetch(`${getDbBaseUrl()}/transactions/${item.firebaseKey}.json`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: newStatus })
+    });
+  }
 
-    function getTodayDateKey(ts = Date.now()) {
-      const d = new Date(ts);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
+  async function deleteTransactionFromCloud(item) {
+    transactionHistory = transactionHistory.filter(r => r.recordId !== item.recordId);
+    localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(transactionHistory));
+    if (!isCloudEnabled() || !item.firebaseKey) return;
+    await fetch(`${getDbBaseUrl()}/transactions/${item.firebaseKey}.json`, {
+      method: "DELETE"
+    });
+  }
 
-    // ==================== CLOUD DATABASE OPERATIONS ====================
-    async function fetchAllTransactionsFromCloud() {
-      if (!isCloudEnabled()) {
-        const cached = localStorage.getItem(LOCAL_HISTORY_KEY);
-        transactionHistory = cached ? JSON.parse(cached) : [];
-        return transactionHistory;
+  async function resetAllTransactionsInCloud() {
+    transactionHistory = [];
+    localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify([]));
+    if (!isCloudEnabled()) return;
+    await fetch(`${getDbBaseUrl()}/transactions.json`, {
+      method: "DELETE"
+    });
+  }
+
+  async function loadClientCredsFromCloud() {
+    try {
+      const cached = localStorage.getItem(LOCAL_CREDS_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed.username) clientCreds.username = parsed.username;
+        if (parsed.password) clientCreds.password = parsed.password;
       }
+    } catch (e) {}
 
-      try {
-        const res = await fetch(`${getDbBaseUrl()}/transactions.json`);
-        if (!res.ok) throw new Error("Failed to fetch transactions");
+    if (!isCloudEnabled()) return;
+    try {
+      const res = await fetch(`${getDbBaseUrl()}/clientCredentials.json`);
+      if (res.ok) {
         const data = await res.json();
+        if (data && data.username && data.password) {
+          clientCreds.username = data.username;
+          clientCreds.password = data.password;
+          localStorage.setItem(LOCAL_CREDS_KEY, JSON.stringify(clientCreds));
+        }
+      }
+    } catch (err) {
+      console.error("Client creds cloud fetch error:", err);
+    }
+  }
 
+  async function saveClientCredsToCloud() {
+    localStorage.setItem(LOCAL_CREDS_KEY, JSON.stringify(clientCreds));
+    if (!isCloudEnabled()) return;
+    await fetch(`${getDbBaseUrl()}/clientCredentials.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(clientCreds)
+    });
+  }
+
+  async function loadRegisteredClientsFromCloud() {
+    try {
+      const cached = localStorage.getItem(LOCAL_REGISTERED_CLIENTS_KEY);
+      if (cached) registeredClients = JSON.parse(cached);
+    } catch (e) {}
+
+    if (!isCloudEnabled()) return registeredClients;
+    try {
+      const res = await fetch(`${getDbBaseUrl()}/clientAccounts.json`);
+      if (res.ok) {
+        const data = await res.json();
         if (!data) {
-          transactionHistory = [];
+          registeredClients = [];
         } else {
-          transactionHistory = Object.entries(data).map(([firebaseKey, val]) => ({
+          registeredClients = Object.entries(data).map(([firebaseKey, val]) => ({
             ...val,
             firebaseKey
           }));
         }
-        localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(transactionHistory));
-        return transactionHistory;
-      } catch (err) {
-        console.error("Cloud fetch error:", err);
-        const cached = localStorage.getItem(LOCAL_HISTORY_KEY);
-        transactionHistory = cached ? JSON.parse(cached) : [];
-        return transactionHistory;
+        localStorage.setItem(LOCAL_REGISTERED_CLIENTS_KEY, JSON.stringify(registeredClients));
       }
+    } catch (err) {
+      console.error("Registered clients fetch error:", err);
     }
+    return registeredClients;
+  }
 
-    async function pushTransactionToCloud(record) {
-      if (!isCloudEnabled()) {
-        transactionHistory.unshift(record);
-        localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(transactionHistory));
-        return record;
-      }
-
-      const res = await fetch(`${getDbBaseUrl()}/transactions.json`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(record)
-      });
-      if (!res.ok) throw new Error("Failed to save transaction to cloud");
-      const created = await res.json();
-      const savedRecord = { ...record, firebaseKey: created.name };
-      transactionHistory.unshift(savedRecord);
-      localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(transactionHistory));
-      return savedRecord;
+  async function registerNewClientInCloud(accountObj) {
+    if (!isCloudEnabled()) {
+      registeredClients.push(accountObj);
+      localStorage.setItem(LOCAL_REGISTERED_CLIENTS_KEY, JSON.stringify(registeredClients));
+      return accountObj;
     }
-
-    async function patchTransactionStatusInCloud(item, newStatus) {
-      item.status = newStatus;
-      localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(transactionHistory));
-
-      if (!isCloudEnabled() || !item.firebaseKey) return;
-
-      await fetch(`${getDbBaseUrl()}/transactions/${item.firebaseKey}.json`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: newStatus })
-      });
-    }
-
-    async function deleteTransactionFromCloud(item) {
-      transactionHistory = transactionHistory.filter(r => r.recordId !== item.recordId);
-      localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(transactionHistory));
-
-      if (!isCloudEnabled() || !item.firebaseKey) return;
-
-      await fetch(`${getDbBaseUrl()}/transactions/${item.firebaseKey}.json`, {
-        method: "DELETE"
-      });
-    }
-
-    async function resetAllTransactionsInCloud() {
-      transactionHistory = [];
-      localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify([]));
-
-      if (!isCloudEnabled()) return;
-
-      await fetch(`${getDbBaseUrl()}/transactions.json`, {
-        method: "DELETE"
-      });
-    }
-
-    async function loadClientCredsFromCloud() {
-      try {
-        const cached = localStorage.getItem(LOCAL_CREDS_KEY);
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (parsed.username) clientCreds.username = parsed.username;
-          if (parsed.password) clientCreds.password = parsed.password;
-        }
-      } catch (e) {}
-
-      if (!isCloudEnabled()) return;
-
-      try {
-        const res = await fetch(`${getDbBaseUrl()}/clientCredentials.json`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.username && data.password) {
-            clientCreds.username = data.username;
-            clientCreds.password = data.password;
-            localStorage.setItem(LOCAL_CREDS_KEY, JSON.stringify(clientCreds));
-          }
-        }
-      } catch (err) {
-        console.error("Client creds cloud fetch error:", err);
-      }
-    }
-
-    async function saveClientCredsToCloud() {
-      localStorage.setItem(LOCAL_CREDS_KEY, JSON.stringify(clientCreds));
-      if (!isCloudEnabled()) return;
-
-      await fetch(`${getDbBaseUrl()}/clientCredentials.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(clientCreds)
-      });
-    }
-
-    window.addEventListener("DOMContentLoaded", async () => {
-      await loadClientCredsFromCloud();
-      await fetchAllTransactionsFromCloud();
+    const res = await fetch(`${getDbBaseUrl()}/clientAccounts.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(accountObj)
     });
+    if (!res.ok) throw new Error("Registration failed");
+    const created = await res.json();
+    const saved = { ...accountObj, firebaseKey: created.name };
+    registeredClients.push(saved);
+    localStorage.setItem(LOCAL_REGISTERED_CLIENTS_KEY, JSON.stringify(registeredClients));
+    return saved;
+  }
 
-    function clearPaymentAccountFields() {
-      paymentAccount = {
-        holderName: "",
-        walletType: "EasyPaisa",
-        accountNumber: ""
-      };
-      document.getElementById("acc-holder-name").value = "";
-      document.getElementById("acc-wallet-type").value = "EasyPaisa";
-      document.getElementById("acc-number").value = "";
-      refreshPaymentStrip();
+  window.addEventListener("DOMContentLoaded", async () => {
+    await Promise.all([
+      loadClientCredsFromCloud(),
+      loadRegisteredClientsFromCloud(),
+      fetchAllTransactionsFromCloud()
+    ]);
+  });
+
+  function clearPaymentAccountFields() {
+    paymentAccount = { holderName: "", walletType: "EasyPaisa", accountNumber: "" };
+    document.getElementById("acc-holder-name").value = "";
+    document.getElementById("acc-wallet-type").value = "EasyPaisa";
+    document.getElementById("acc-number").value = "";
+    refreshPaymentStrip();
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 3200);
+  }
+
+  function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(screenId).classList.add("active");
+  }
+
+  function togglePassword() {
+    const pwd = document.getElementById("password");
+    pwd.type = pwd.type === "password" ? "text" : "password";
+  }
+
+  function refreshPaymentStrip() {
+    document.getElementById("strip-name").textContent = paymentAccount.holderName || "-";
+    document.getElementById("strip-wallet").textContent = paymentAccount.accountNumber
+      ? `${paymentAccount.walletType}: ${paymentAccount.accountNumber}`
+      : `${paymentAccount.walletType}: -`;
+  }
+
+  // ==================== 1. SIGN UP & LOGIN ====================
+  function openSignupScreen() {
+    document.getElementById("signup-fullname").value = "";
+    document.getElementById("signup-username").value = "";
+    document.getElementById("signup-password").value = "";
+    showScreen("signup-screen");
+  }
+
+  async function handleSignup(e) {
+    e.preventDefault();
+    const fullName = document.getElementById("signup-fullname").value.trim();
+    const username = document.getElementById("signup-username").value.trim();
+    const password = document.getElementById("signup-password").value;
+
+    if (!fullName || !username) {
+      showToast("Full Name aur Username likhna zaroori hai.");
+      return;
+    }
+    if (username.length < 4) {
+      showToast("Username kam az kam 4 characters ka hona chahiye.");
+      return;
+    }
+    if (password.length < 4) {
+      showToast("Password kam az kam 4 characters ka hona chahiye.");
+      return;
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 3200);
+    const btn = document.getElementById("btn-signup-submit");
+    btn.disabled = true;
+    btn.textContent = "Creating Account...";
+
+    await Promise.all([loadClientCredsFromCloud(), loadRegisteredClientsFromCloud()]);
+
+    const lowerUser = username.toLowerCase();
+    const existsInDefaults =
+      lowerUser === DEFAULT_ACCOUNTS.owner.username.toLowerCase() ||
+      lowerUser === clientCreds.username.toLowerCase();
+    const existsInRegistered = registeredClients.some(
+      acc => (acc.username || "").trim().toLowerCase() === lowerUser
+    );
+
+    if (existsInDefaults || existsInRegistered) {
+      btn.disabled = false;
+      btn.textContent = "Create Account";
+      showToast("Yeh Username pehle se maujood hai! Koi aur username rakhein.");
+      return;
     }
 
-    function showScreen(screenId) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.getElementById(screenId).classList.add("active");
-    }
-
-    function togglePassword() {
-      const pwd = document.getElementById("password");
-      pwd.type = pwd.type === "password" ? "text" : "password";
-    }
-
-    function refreshPaymentStrip() {
-      document.getElementById("strip-name").textContent = paymentAccount.holderName || "-";
-      document.getElementById("strip-wallet").textContent = paymentAccount.accountNumber
-        ? `${paymentAccount.walletType}: ${paymentAccount.accountNumber}`
-        : `${paymentAccount.walletType}: -`;
-    }
-
-    // ==================== 1. LOGIN & CLIENT TERMS ====================
-    async function handleLogin(e) {
-      e.preventDefault();
-      await loadClientCredsFromCloud();
-
-      const enteredUser = document.getElementById("username").value.trim();
-      const enteredPass = document.getElementById("password").value;
-
-      if (enteredUser === DEFAULT_ACCOUNTS.owner.username && enteredPass === DEFAULT_ACCOUNTS.owner.password) {
-        currentRole = "owner";
-        setupRoleUI();
-        showScreen("main-screen");
-        await switchTab("dashboard");
-        showToast("Welcome Owner!");
-      } else if (enteredUser === clientCreds.username && enteredPass === clientCreds.password) {
-        currentRole = "client";
-        clearPaymentAccountFields();
-        setupRoleUI();
-        document.getElementById("tc-agree-checkbox").checked = false;
-        showScreen("terms-screen");
-        showToast("Please read & accept Terms & Conditions");
-      } else {
-        showToast("Invalid Username or Password! Access Denied.");
-      }
-    }
-
-    function acceptTermsAndProceed() {
-      const agreed = document.getElementById("tc-agree-checkbox").checked;
-      if (!agreed) {
-        showToast("Aage barhne ke liye Terms & Conditions accept karna zaroori hai.");
-        return;
-      }
-      syncOwnerNavVisibility();
-      showScreen("account-screen");
-    }
-
-    function setupRoleUI() {
-      const label = currentRole === "owner" ? "OWNER" : "CLIENT";
-      document.getElementById("acc-role-badge").textContent = label;
-      document.getElementById("main-role-badge").textContent = label;
-      document.getElementById("nav-dashboard").style.display = currentRole === "owner" ? "flex" : "none";
-      syncOwnerNavVisibility();
-      refreshPaymentStrip();
-    }
-
-    function logout() {
-      currentRole = null;
-      syncOwnerNavVisibility();
-      clearPaymentAccountFields();
-      document.getElementById("username").value = "";
-      document.getElementById("password").value = "";
-      document.getElementById("tc-agree-checkbox").checked = false;
-      document.getElementById("client-success-banner").classList.remove("show");
-      document.getElementById("plate-input").value = "";
-      document.getElementById("token-input").value = "";
-      resetVerification();
+    try {
+      await registerNewClientInCloud({
+        fullName,
+        username,
+        password,
+        createdAt: Date.now()
+      });
+      btn.disabled = false;
+      btn.textContent = "Create Account";
+      document.getElementById("username").value = username;
+      document.getElementById("password").value = password;
       showScreen("login-screen");
+      showToast("Account ban gaya hai! Ab Sign In karein.");
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "Create Account";
+      showToast("Account create karne mein masla aaya. Dobara koshish karein.");
     }
+  }
 
-    function openAccountScreen() {
-      syncOwnerNavVisibility();
-      showScreen("account-screen");
-    }
+  async function handleLogin(e) {
+    e.preventDefault();
+    await Promise.all([loadClientCredsFromCloud(), loadRegisteredClientsFromCloud()]);
 
-    // ==================== 2. PAYMENT ACCOUNT -> TOKEN DETAILS (+ FAKE BLOCK CHECK) ====================
-    async function saveAccountAndProceed() {
-      const holderName = document.getElementById("acc-holder-name").value.trim();
-      const walletType = document.getElementById("acc-wallet-type").value;
-      const accountNumber = document.getElementById("acc-number").value.trim();
+    const enteredUser = document.getElementById("username").value.trim();
+    const enteredPass = document.getElementById("password").value;
 
-      if (!holderName) {
-        showToast("Please enter Account Holder Name");
-        return;
-      }
-
-      if (!/^03\d{9}$/.test(accountNumber)) {
-        showToast("Account number 11 hindson ka aur 03xxxxxxxxx format mein hona chahiye");
-        return;
-      }
-
-      const saveBtn = document.getElementById("btn-save-account");
-      saveBtn.disabled = true;
-      saveBtn.textContent = "Checking Account...";
-
-      await fetchAllTransactionsFromCloud();
-
-      saveBtn.disabled = false;
-      saveBtn.textContent = "Continue to Token Details";
-
-      const isFakeBlocked = transactionHistory.some(
-        item => (item.accountNumber || "").trim() === accountNumber && item.status === "Fake"
-      );
-
-      if (isFakeBlocked) {
-        showToast("Apne Fake Token Submit Kiye Jis Ki Waja Se Apka Account Block Ker Dia Gaya Hai.");
-        return;
-      }
-
-      paymentAccount = { holderName, walletType, accountNumber };
-      refreshPaymentStrip();
+    if (
+      enteredUser === DEFAULT_ACCOUNTS.owner.username &&
+      enteredPass === DEFAULT_ACCOUNTS.owner.password
+    ) {
+      currentRole = "owner";
+      loggedInUsername = enteredUser;
+      setupRoleUI();
       showScreen("main-screen");
-      openTokenDetailsView();
+      await switchTab("dashboard");
+      showToast("Welcome Owner!");
+      return;
     }
 
-    function openTokenDetailsView() {
-      document.getElementById("tab-dashboard").style.display = "none";
-      document.getElementById("tab-transaction").style.display = "block";
-      document.getElementById("tab-history").style.display = "none";
-      document.getElementById("nav-dashboard").classList.remove("active");
-      document.getElementById("nav-new").classList.add("active");
-      document.getElementById("nav-history").classList.remove("active");
-      document.getElementById("header-title").textContent = "Token Details";
+    const matchedRegisteredClient = registeredClients.find(
+      acc => acc.username === enteredUser && acc.password === enteredPass
+    );
+    const isDefaultClient =
+      enteredUser === clientCreds.username && enteredPass === clientCreds.password;
+
+    if (matchedRegisteredClient || isDefaultClient) {
+      currentRole = "client";
+      loggedInUsername = enteredUser;
+      clearPaymentAccountFields();
+      setupRoleUI();
+      document.getElementById("tc-agree-checkbox").checked = false;
+      showScreen("terms-screen");
+      showToast("Please read & accept Terms & Conditions");
+    } else {
+      showToast("Invalid Username or Password! Access Denied.");
+    }
+  }
+
+  function acceptTermsAndProceed() {
+    const agreed = document.getElementById("tc-agree-checkbox").checked;
+    if (!agreed) {
+      showToast("Aage barhne ke liye Terms & Conditions accept karna zaroori hai.");
+      return;
+    }
+    syncNavVisibility();
+    showScreen("account-screen");
+  }
+
+  function setupRoleUI() {
+    const label = currentRole === "owner" ? "OWNER" : `CLIENT (${loggedInUsername})`;
+    document.getElementById("acc-role-badge").textContent = label;
+    document.getElementById("main-role-badge").textContent = label;
+    syncNavVisibility();
+    refreshPaymentStrip();
+  }
+
+  function logout() {
+    currentRole = null;
+    loggedInUsername = null;
+    syncNavVisibility();
+    clearPaymentAccountFields();
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+    document.getElementById("tc-agree-checkbox").checked = false;
+    document.getElementById("client-success-banner").classList.remove("show");
+    document.getElementById("plate-input").value = "";
+    document.getElementById("token-input").value = "";
+    resetVerification();
+    showScreen("login-screen");
+  }
+
+  function openAccountScreen() {
+    syncNavVisibility();
+    showScreen("account-screen");
+  }
+
+  // ==================== 2. PAYMENT ACCOUNT -> TOKEN DETAILS (+ FAKE BLOCK CHECK) ====================
+  async function saveAccountAndProceed() {
+    const holderName = document.getElementById("acc-holder-name").value.trim();
+    const walletType = document.getElementById("acc-wallet-type").value;
+    const accountNumber = document.getElementById("acc-number").value.trim();
+
+    if (!holderName) {
+      showToast("Please enter Account Holder Name");
+      return;
+    }
+    if (!/^03\d{9}$/.test(accountNumber)) {
+      showToast("Account number 11 hindson ka aur 03xxxxxxxxx format mein hona chahiye");
+      return;
     }
 
-    function resetVerification() {
-      document.getElementById("valid-token-card").classList.remove("show");
-      document.getElementById("dispense-cta").classList.remove("show");
-      document.getElementById("claimed-alert").classList.remove("show");
-      activeTokenData = null;
+    const saveBtn = document.getElementById("btn-save-account");
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Checking Account...";
+    await fetchAllTransactionsFromCloud();
+    saveBtn.disabled = false;
+    saveBtn.textContent = "Continue to Token Details";
+
+    const isFakeBlocked = transactionHistory.some(
+      item => (item.accountNumber || "").trim() === accountNumber && item.status === "Fake"
+    );
+
+    if (isFakeBlocked) {
+      showToast("Apne Fake Token Submit Kiye Jis Ki Waja Se Apka Account Block Ker Dia Gaya Hai.");
+      return;
     }
 
-    // ==================== 3. VERIFY TOKEN ====================
-    async function verifyToken() {
-      document.getElementById("client-success-banner").classList.remove("show");
+    paymentAccount = { holderName, walletType, accountNumber };
+    refreshPaymentStrip();
+    showScreen("main-screen");
+    openTokenDetailsView();
+  }
 
-      if (!paymentAccount.holderName || !/^03\d{9}$/.test(paymentAccount.accountNumber)) {
-        showToast("Pehle Payment Account Details mukammal karein");
-        openAccountScreen();
-        return;
-      }
+  function openTokenDetailsView() {
+    document.getElementById("tab-dashboard").style.display = "none";
+    document.getElementById("tab-transaction").style.display = "block";
+    document.getElementById("tab-history").style.display = "none";
 
-      const plate = document.getElementById("plate-input").value.trim().toUpperCase();
-      const token = document.getElementById("token-input").value.trim();
+    document.getElementById("nav-dashboard").classList.remove("active");
+    document.getElementById("nav-new").classList.add("active");
+    document.getElementById("nav-history").classList.remove("active");
+    document.getElementById("header-title").textContent = "Token Details";
+  }
 
+  function resetVerification() {
+    document.getElementById("valid-token-card").classList.remove("show");
+    document.getElementById("dispense-cta").classList.remove("show");
+    document.getElementById("claimed-alert").classList.remove("show");
+    activeTokenData = null;
+  }
+
+  // ==================== 3. VERIFY TOKEN ====================
+  async function verifyToken() {
+    document.getElementById("client-success-banner").classList.remove("show");
+
+    if (!paymentAccount.holderName || !/^03\d{9}$/.test(paymentAccount.accountNumber)) {
+      showToast("Pehle Payment Account Details mukammal karein");
+      openAccountScreen();
+      return;
+    }
+
+    const plate = document.getElementById("plate-input").value.trim().toUpperCase();
+    const token = document.getElementById("token-input").value.trim();
+
+    resetVerification();
+
+    if (!plate) {
+      showToast("Please enter vehicle plate number");
+      return;
+    }
+    if (!/^\d{10}$/.test(token)) {
+      showToast("Token number bilkul 10 hindson (10 digits) ka hona chahiye");
+      return;
+    }
+
+    const verifyBtn = document.getElementById("btn-verify");
+    verifyBtn.disabled = true;
+    verifyBtn.textContent = "...";
+    await fetchAllTransactionsFromCloud();
+    verifyBtn.disabled = false;
+    verifyBtn.textContent = "Verify";
+
+    const isFakeBlocked = transactionHistory.some(
+      item => (item.accountNumber || "").trim() === paymentAccount.accountNumber && item.status === "Fake"
+    );
+    if (isFakeBlocked) {
+      showToast("Apne Fake Token Submit Kiye Jis Ki Waja Se Apka Account Block Ker Dia Gaya Hai.");
+      openAccountScreen();
+      return;
+    }
+
+    const existingClaim = transactionHistory.find(item => item.token === token);
+    if (existingClaim) {
+      document.getElementById("claimed-alert").classList.add("show");
+      showToast("Apka dia gaya token pehle he claim ker lia ja chuka hai.");
+      return;
+    }
+
+    activeTokenData = {
+      plate: plate,
+      token: token,
+      rate: TOKEN_RATE_PER_TOKEN,
+      liters: 5.0,
+      cnic: "6110177426657"
+    };
+
+    document.getElementById("res-token").textContent = activeTokenData.token;
+    document.getElementById("res-rate").textContent = `Rs. ${activeTokenData.rate}`;
+    document.getElementById("res-liters").textContent = activeTokenData.liters.toFixed(1) + " L";
+    document.getElementById("res-cnic").textContent = activeTokenData.cnic;
+
+    document.getElementById("valid-token-card").classList.add("show");
+    document.getElementById("dispense-cta").classList.add("show");
+  }
+
+  function openConfirmModal() {
+    if (!activeTokenData) return;
+    document.getElementById("mod-vehicle").textContent = activeTokenData.plate;
+    document.getElementById("mod-token").textContent = activeTokenData.token;
+    document.getElementById("mod-rate").textContent = `Rs. ${activeTokenData.rate}`;
+    document.getElementById("mod-holder").textContent = paymentAccount.holderName;
+    document.getElementById("mod-wtype").textContent = paymentAccount.walletType;
+    document.getElementById("mod-wnum").textContent = paymentAccount.accountNumber;
+    document.getElementById("mod-dispensing").textContent = activeTokenData.liters.toFixed(1) + " L";
+    document.getElementById("confirm-modal").classList.add("show");
+  }
+
+  function closeConfirmModal() {
+    document.getElementById("confirm-modal").classList.remove("show");
+  }
+
+  // ==================== 4. FUEL DISPENSE ====================
+  async function confirmDispensing() {
+    closeConfirmModal();
+
+    const now = new Date();
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
+    let hours = now.getHours();
+    const ampm = hours >= 12 ? "pm" : "am";
+    hours = hours % 12 || 12;
+    const mins = String(now.getMinutes()).padStart(2, "0");
+    const formattedTime = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}, ${hours}:${mins} ${ampm}`;
+
+    const recordId = "TX-" + Date.now().toString().slice(-6) + "-" + Math.floor(100 + Math.random() * 900);
+
+    const newRecord = {
+      recordId: recordId,
+      submittedBy: loggedInUsername || "unknown",
+      submittedRole: currentRole || "client",
+      token: activeTokenData.token,
+      plate: activeTokenData.plate,
+      rate: activeTokenData.rate,
+      holderName: paymentAccount.holderName,
+      walletType: paymentAccount.walletType,
+      accountNumber: paymentAccount.accountNumber,
+      dateTime: formattedTime,
+      dateKey: getTodayDateKey(now.getTime()),
+      timestamp: Date.now(),
+      volume: activeTokenData.liters.toFixed(1) + " L",
+      status: "Unpaid"
+    };
+
+    try {
+      await pushTransactionToCloud(newRecord);
+    } catch (err) {
+      showToast("Database save error! Check connection.");
+      return;
+    }
+
+    document.getElementById("plate-input").value = "";
+    document.getElementById("token-input").value = "";
+    resetVerification();
+
+    if (currentRole === "client") {
+      document.getElementById("client-success-banner").classList.add("show");
+      showToast("Fuel Dispensed & Saved to Database!");
+    } else {
+      showToast("Token recorded in Database!");
+      await switchTab("dashboard");
+    }
+  }
+
+  // ==================== 5. TABS & OWNER DASHBOARD ====================
+  async function switchTab(tab) {
+    const dashTab = document.getElementById("tab-dashboard");
+    const txTab = document.getElementById("tab-transaction");
+    const histTab = document.getElementById("tab-history");
+
+    const navDash = document.getElementById("nav-dashboard");
+    const navNew = document.getElementById("nav-new");
+    const navHist = document.getElementById("nav-history");
+
+    if (tab === "dashboard" && currentRole === "owner") {
+      showScreen("main-screen");
+      dashTab.style.display = "block";
+      txTab.style.display = "none";
+      histTab.style.display = "none";
+
+      navDash.classList.add("active");
+      navNew.classList.remove("active");
+      navHist.classList.remove("active");
+      document.getElementById("header-title").textContent = "Owner Dashboard";
+      await renderOwnerDashboard();
+    } else if (tab === "new") {
+      navDash.classList.remove("active");
+      navNew.classList.add("active");
+      navHist.classList.remove("active");
+
+      dashTab.style.display = "none";
+      txTab.style.display = "none";
+      histTab.style.display = "none";
       resetVerification();
+      syncNavVisibility();
+      showScreen("account-screen");
+    } else {
+      showScreen("main-screen");
+      dashTab.style.display = "none";
+      txTab.style.display = "none";
+      histTab.style.display = "block";
 
-      if (!plate) {
-        showToast("Please enter vehicle plate number");
-        return;
-      }
-
-      if (!/^\d{10}$/.test(token)) {
-        showToast("Token number bilkul 10 hindson (10 digits) ka hona chahiye");
-        return;
-      }
-
-      const verifyBtn = document.getElementById("btn-verify");
-      verifyBtn.disabled = true;
-      verifyBtn.textContent = "...";
-
-      await fetchAllTransactionsFromCloud();
-
-      verifyBtn.disabled = false;
-      verifyBtn.textContent = "Verify";
-
-      const isFakeBlocked = transactionHistory.some(
-        item => (item.accountNumber || "").trim() === paymentAccount.accountNumber && item.status === "Fake"
-      );
-      if (isFakeBlocked) {
-        showToast("Apne Fake Token Submit Kiye Jis Ki Waja Se Apka Account Block Ker Dia Gaya Hai.");
-        openAccountScreen();
-        return;
-      }
-
-      const existingClaim = transactionHistory.find(item => item.token === token);
-      if (existingClaim) {
-        document.getElementById("claimed-alert").classList.add("show");
-        showToast("Apka dia gaya token pehle he claim ker lia ja chuka hai.");
-        return;
-      }
-
-      activeTokenData = {
-        plate: plate,
-        token: token,
-        rate: TOKEN_RATE_PER_TOKEN,
-        liters: 5.0,
-        cnic: "6110177426657"
-      };
-
-      document.getElementById("res-token").textContent = activeTokenData.token;
-      document.getElementById("res-rate").textContent = `Rs. ${activeTokenData.rate}`;
-      document.getElementById("res-liters").textContent = activeTokenData.liters.toFixed(1) + " L";
-      document.getElementById("res-cnic").textContent = activeTokenData.cnic;
-
-      document.getElementById("valid-token-card").classList.add("show");
-      document.getElementById("dispense-cta").classList.add("show");
-    }
-
-    function openConfirmModal() {
-      if (!activeTokenData) return;
-
-      document.getElementById("mod-vehicle").textContent = activeTokenData.plate;
-      document.getElementById("mod-token").textContent = activeTokenData.token;
-      document.getElementById("mod-rate").textContent = `Rs. ${activeTokenData.rate}`;
-      document.getElementById("mod-holder").textContent = paymentAccount.holderName;
-      document.getElementById("mod-wtype").textContent = paymentAccount.walletType;
-      document.getElementById("mod-wnum").textContent = paymentAccount.accountNumber;
-      document.getElementById("mod-dispensing").textContent = activeTokenData.liters.toFixed(1) + " L";
-      document.getElementById("confirm-modal").classList.add("show");
-    }
-
-    function closeConfirmModal() {
-      document.getElementById("confirm-modal").classList.remove("show");
-    }
-
-    // ==================== 4. FUEL DISPENSE ====================
-    async function confirmDispensing() {
-      closeConfirmModal();
-
-      const now = new Date();
-      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
-      let hours = now.getHours();
-      const ampm = hours >= 12 ? "pm" : "am";
-      hours = hours % 12 || 12;
-      const mins = String(now.getMinutes()).padStart(2, "0");
-      const formattedTime = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}, ${hours}:${mins} ${ampm}`;
-
-      const recordId = "TX-" + Date.now().toString().slice(-6) + "-" + Math.floor(100 + Math.random() * 900);
-
-      const newRecord = {
-        recordId: recordId,
-        token: activeTokenData.token,
-        plate: activeTokenData.plate,
-        rate: activeTokenData.rate,
-        holderName: paymentAccount.holderName,
-        walletType: paymentAccount.walletType,
-        accountNumber: paymentAccount.accountNumber,
-        dateTime: formattedTime,
-        dateKey: getTodayDateKey(now.getTime()),
-        timestamp: Date.now(),
-        volume: activeTokenData.liters.toFixed(1) + " L",
-        status: "Unpaid"
-      };
-
-      try {
-        await pushTransactionToCloud(newRecord);
-      } catch (err) {
-        showToast("Database save error! Check connection.");
-        return;
-      }
-
-      document.getElementById("plate-input").value = "";
-      document.getElementById("token-input").value = "";
-      resetVerification();
+      navDash.classList.remove("active");
+      navNew.classList.remove("active");
+      navHist.classList.add("active");
 
       if (currentRole === "client") {
-        document.getElementById("client-success-banner").classList.add("show");
-        showToast("Fuel Dispensed & Saved to Database!");
+        document.getElementById("header-title").textContent = "My Token History";
+        document.getElementById("owner-toolbar-wrap").style.display = "none";
+        document.getElementById("history-heading-label").textContent = "MY SUBMITTED TOKENS (LIVE STATUS)";
+        await renderClientHistory();
       } else {
-        showToast("Token recorded in Database!");
-        await switchTab("dashboard");
-      }
-    }
-
-    // ==================== 5. TABS & OWNER DASHBOARD ====================
-    async function switchTab(tab) {
-      const dashTab = document.getElementById("tab-dashboard");
-      const txTab = document.getElementById("tab-transaction");
-      const histTab = document.getElementById("tab-history");
-      const navDash = document.getElementById("nav-dashboard");
-      const navNew = document.getElementById("nav-new");
-      const navHist = document.getElementById("nav-history");
-
-      if (tab === "dashboard" && currentRole === "owner") {
-        showScreen("main-screen");
-        dashTab.style.display = "block";
-        txTab.style.display = "none";
-        histTab.style.display = "none";
-        navDash.classList.add("active");
-        navNew.classList.remove("active");
-        navHist.classList.remove("active");
-        document.getElementById("header-title").textContent = "Owner Dashboard";
-        await renderOwnerDashboard();
-      } else if (tab === "new") {
-        navDash.classList.remove("active");
-        navNew.classList.add("active");
-        navHist.classList.remove("active");
-        dashTab.style.display = "none";
-        txTab.style.display = "none";
-        histTab.style.display = "none";
-        resetVerification();
-        syncOwnerNavVisibility();
-        showScreen("account-screen");
-      } else {
-        showScreen("main-screen");
-        dashTab.style.display = "none";
-        txTab.style.display = "none";
-        histTab.style.display = "block";
-        navDash.classList.remove("active");
-        navNew.classList.remove("active");
-        navHist.classList.add("active");
         document.getElementById("header-title").textContent = "Token History";
-
-        if (currentRole === "client") {
-          document.getElementById("client-history-blocked").style.display = "block";
-          document.getElementById("owner-history-panel").style.display = "none";
-        } else {
-          document.getElementById("client-history-blocked").style.display = "none";
-          document.getElementById("owner-history-panel").style.display = "block";
-          await renderOwnerHistory();
-        }
+        document.getElementById("owner-toolbar-wrap").style.display = "grid";
+        document.getElementById("history-heading-label").textContent = "ALL POSTED TOKENS (NEWEST TOP)";
+        await renderOwnerHistory();
       }
     }
+  }
 
-    async function renderOwnerDashboard() {
-      await fetchAllTransactionsFromCloud();
+  async function renderOwnerDashboard() {
+    await fetchAllTransactionsFromCloud();
+    const todayKey = getTodayDateKey();
 
-      const todayKey = getTodayDateKey();
-      const totalTokens = transactionHistory.length;
-      const unpaidTokens = transactionHistory.filter(t => (t.status || "Unpaid") === "Unpaid").length;
-      const paidItems = transactionHistory.filter(t => t.status === "Paid");
-      const paidTokens = paidItems.length;
-      const wrongTokens = transactionHistory.filter(t => t.status === "Wrong").length;
+    const totalTokens = transactionHistory.length;
+    const unpaidTokens = transactionHistory.filter(t => (t.status || "Unpaid") === "Unpaid").length;
+    const paidItems = transactionHistory.filter(t => t.status === "Paid");
+    const paidTokens = paidItems.length;
+    const wrongTokens = transactionHistory.filter(t => t.status === "Wrong").length;
 
-      const todayPaidTokens = paidItems.filter(t => {
-        if (t.dateKey) return t.dateKey === todayKey;
-        if (t.timestamp) return getTodayDateKey(t.timestamp) === todayKey;
-        return false;
-      }).length;
+    const todayPaidTokens = paidItems.filter(t => {
+      if (t.dateKey) return t.dateKey === todayKey;
+      if (t.timestamp) return getTodayDateKey(t.timestamp) === todayKey;
+      return false;
+    }).length;
 
-      const totalEarning = paidTokens * EARNING_RATE_PER_PAID_TOKEN;
-      const earningToday = todayPaidTokens * EARNING_RATE_PER_PAID_TOKEN;
+    const totalEarning = paidTokens * EARNING_RATE_PER_PAID_TOKEN;
+    const earningToday = todayPaidTokens * EARNING_RATE_PER_PAID_TOKEN;
 
-      document.getElementById("dash-total-tokens").textContent = totalTokens;
-      document.getElementById("dash-unpaid-tokens").textContent = unpaidTokens;
-      document.getElementById("dash-paid-tokens").textContent = paidTokens;
-      document.getElementById("dash-wrong-tokens").textContent = wrongTokens;
-      document.getElementById("dash-total-earning").textContent = `Rs. ${totalEarning.toLocaleString()}`;
-      document.getElementById("dash-today-earning").textContent = `Rs. ${earningToday.toLocaleString()}`;
+    document.getElementById("dash-total-tokens").textContent = totalTokens;
+    document.getElementById("dash-unpaid-tokens").textContent = unpaidTokens;
+    document.getElementById("dash-paid-tokens").textContent = paidTokens;
+    document.getElementById("dash-wrong-tokens").textContent = wrongTokens;
+    document.getElementById("dash-total-earning").textContent = `Rs. ${totalEarning.toLocaleString()}`;
+    document.getElementById("dash-today-earning").textContent = `Rs. ${earningToday.toLocaleString()}`;
+  }
+
+  // ==================== 6A. CLIENT HISTORY (ONLY OWN TOKENS, READ-ONLY STATUS) ====================
+  async function renderClientHistory() {
+    const list = document.getElementById("history-list");
+    const countBadge = document.getElementById("history-count");
+    list.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13px;">Loading your tokens...</div>`;
+
+    await fetchAllTransactionsFromCloud();
+
+    const myTokens = transactionHistory
+      .filter(item => (item.submittedBy || "") === loggedInUsername)
+      .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+    countBadge.textContent = `${myTokens.length} Token${myTokens.length === 1 ? "" : "s"}`;
+
+    if (myTokens.length === 0) {
+      list.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13.5px;">Aap ne abhi tak koi token post nahi kiya.</div>`;
+      return;
     }
 
-    // ==================== 6. OWNER HISTORY ====================
-    async function renderOwnerHistory() {
-      await fetchAllTransactionsFromCloud();
-      const list = document.getElementById("history-list");
-      const countBadge = document.getElementById("history-count");
-      countBadge.textContent = `${transactionHistory.length} Record${transactionHistory.length === 1 ? "" : "s"}`;
-
-      if (transactionHistory.length === 0) {
-        list.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13.5px;">Koi token record maujood nahi hai.</div>`;
-        return;
-      }
-
-      const sortedHistory = [...transactionHistory].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-
-      list.innerHTML = sortedHistory
-        .map(item => {
-          const currentStatus = item.status || "Unpaid";
-          return `
+    list.innerHTML = myTokens
+      .map(item => {
+        const currentStatus = item.status || "Unpaid";
+        return `
           <div class="history-card">
-            <div class="h-clickable-area" onclick="openFullDetailModal('${item.recordId}')">
+            <div class="h-clickable-area" onclick="openFullDetailModal('${escapeHtml(item.recordId)}')">
               <div class="h-top">
                 <div>
-                  <div class="h-plate">${item.plate}</div>
-                  <div style="font-size: 11px; color: #64748b; margin-top: 2px;">${item.dateTime}</div>
+                  <div class="h-plate">${escapeHtml(item.plate)}</div>
+                  <div style="font-size: 11px; color: #64748b; margin-top: 2px;">${escapeHtml(item.dateTime)}</div>
                 </div>
-                <span class="status-badge status-${currentStatus}">${currentStatus}</span>
+                <span class="status-badge status-${escapeHtml(currentStatus)}">${escapeHtml(currentStatus)}</span>
               </div>
-
               <div class="h-detail-row">
                 <span class="h-label">Token Number:</span>
-                <span class="h-token-badge">${item.token}</span>
+                <span class="h-token-badge">${escapeHtml(item.token)}</span>
               </div>
               <div class="h-detail-row">
                 <span class="h-label">Account Holder:</span>
-                <span class="h-val">${item.holderName}</span>
+                <span class="h-val">${escapeHtml(item.holderName)}</span>
               </div>
               <div class="h-detail-row">
                 <span class="h-label">Account Type:</span>
-                <span class="h-val">${item.walletType}</span>
+                <span class="h-val">${escapeHtml(item.walletType)}</span>
               </div>
               <div class="h-detail-row">
                 <span class="h-label">Account Number:</span>
-                <span class="h-val">${item.accountNumber}</span>
+                <span class="h-val">${escapeHtml(item.accountNumber)}</span>
               </div>
+              <div class="h-tap-hint">Tap card for full details →</div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
 
+  // ==================== 6B. OWNER HISTORY (ALL TOKENS + STATUS & DELETE CONTROLS) ====================
+  async function renderOwnerHistory() {
+    await fetchAllTransactionsFromCloud();
+    const list = document.getElementById("history-list");
+    const countBadge = document.getElementById("history-count");
+
+    countBadge.textContent = `${transactionHistory.length} Record${transactionHistory.length === 1 ? "" : "s"}`;
+
+    if (transactionHistory.length === 0) {
+      list.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13.5px;">Koi token record maujood nahi hai.</div>`;
+      return;
+    }
+
+    const sortedHistory = [...transactionHistory].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+    list.innerHTML = sortedHistory
+      .map(item => {
+        const currentStatus = item.status || "Unpaid";
+        const postedBy = item.submittedBy || "-";
+        return `
+          <div class="history-card">
+            <div class="h-clickable-area" onclick="openFullDetailModal('${escapeHtml(item.recordId)}')">
+              <div class="h-top">
+                <div>
+                  <div class="h-plate">${escapeHtml(item.plate)}</div>
+                  <div style="font-size: 11px; color: #64748b; margin-top: 2px;">${escapeHtml(item.dateTime)}</div>
+                </div>
+                <span class="status-badge status-${escapeHtml(currentStatus)}">${escapeHtml(currentStatus)}</span>
+              </div>
+              <div class="h-detail-row">
+                <span class="h-label">Posted By Account:</span>
+                <span class="h-val" style="color: var(--primary-blue);">${escapeHtml(postedBy)}</span>
+              </div>
+              <div class="h-detail-row">
+                <span class="h-label">Token Number:</span>
+                <span class="h-token-badge">${escapeHtml(item.token)}</span>
+              </div>
+              <div class="h-detail-row">
+                <span class="h-label">Account Holder:</span>
+                <span class="h-val">${escapeHtml(item.holderName)}</span>
+              </div>
+              <div class="h-detail-row">
+                <span class="h-label">Account Type:</span>
+                <span class="h-val">${escapeHtml(item.walletType)}</span>
+              </div>
+              <div class="h-detail-row">
+                <span class="h-label">Account Number:</span>
+                <span class="h-val">${escapeHtml(item.accountNumber)}</span>
+              </div>
               <div class="h-tap-hint">Tap card for full details →</div>
             </div>
 
             <div class="h-actions">
-              <button type="button" class="btn-status-change" onclick="openStatusModal('${item.recordId}')">
+              <button type="button" class="btn-status-change" onclick="openStatusModal('${escapeHtml(item.recordId)}')">
                 Change Status
               </button>
-              <button type="button" class="btn-delete-tx" onclick="deleteTransaction('${item.recordId}')">
+              <button type="button" class="btn-delete-tx" onclick="deleteTransaction('${escapeHtml(item.recordId)}')">
                 Delete
               </button>
             </div>
           </div>
         `;
-        })
-        .join("");
+      })
+      .join("");
+  }
+
+  function openFullDetailModal(recordId) {
+    const item = transactionHistory.find(r => r.recordId === recordId);
+    if (!item) return;
+
+    const st = item.status || "Unpaid";
+    const badge = document.getElementById("det-status");
+    badge.textContent = st;
+    badge.className = `status-badge status-${st}`;
+
+    document.getElementById("det-user").textContent = item.submittedBy || "-";
+    document.getElementById("det-id").textContent = item.recordId;
+    document.getElementById("det-plate").textContent = item.plate;
+    document.getElementById("det-token").textContent = item.token;
+    document.getElementById("det-holder").textContent = item.holderName;
+    document.getElementById("det-wtype").textContent = item.walletType;
+    document.getElementById("det-wnum").textContent = item.accountNumber;
+    document.getElementById("det-volume").textContent = item.volume || "5.0 L";
+    document.getElementById("det-time").textContent = item.dateTime;
+
+    document.getElementById("detail-modal").classList.add("show");
+  }
+
+  function closeDetailModal() {
+    document.getElementById("detail-modal").classList.remove("show");
+  }
+
+  async function deleteTransaction(recordId) {
+    if (currentRole !== "owner") return;
+    if (!confirm("Kya aap is transaction ko delete karna chahte hain?")) return;
+
+    const item = transactionHistory.find(r => r.recordId === recordId);
+    if (!item) return;
+
+    await deleteTransactionFromCloud(item);
+
+    if (document.getElementById("tab-dashboard").style.display !== "none") {
+      await renderOwnerDashboard();
+    } else {
+      await renderOwnerHistory();
     }
+    showToast("Transaction deleted from database.");
+  }
 
-    function openFullDetailModal(recordId) {
-      const item = transactionHistory.find(r => r.recordId === recordId);
-      if (!item) return;
+  async function resetAllRecords() {
+    if (currentRole !== "owner") return;
+    if (!confirm("Warning: Kya aap database se tamam tokens ka record khatam (Reset All) karna chahte hain?")) return;
 
-      const st = item.status || "Unpaid";
-      const badge = document.getElementById("det-status");
-      badge.textContent = st;
-      badge.className = `status-badge status-${st}`;
+    await resetAllTransactionsInCloud();
 
-      document.getElementById("det-id").textContent = item.recordId;
-      document.getElementById("det-plate").textContent = item.plate;
-      document.getElementById("det-token").textContent = item.token;
-      document.getElementById("det-holder").textContent = item.holderName;
-      document.getElementById("det-wtype").textContent = item.walletType;
-      document.getElementById("det-wnum").textContent = item.accountNumber;
-      document.getElementById("det-volume").textContent = item.volume || "5.0 L";
-      document.getElementById("det-time").textContent = item.dateTime;
-
-      document.getElementById("detail-modal").classList.add("show");
+    if (document.getElementById("tab-dashboard").style.display !== "none") {
+      await renderOwnerDashboard();
     }
-
-    function closeDetailModal() {
-      document.getElementById("detail-modal").classList.remove("show");
+    if (document.getElementById("tab-history").style.display !== "none") {
+      await renderOwnerHistory();
     }
+    showToast("All records cleared from database.");
+  }
 
-    async function deleteTransaction(recordId) {
-      if (currentRole !== "owner") return;
-      if (!confirm("Kya aap is transaction ko delete karna chahte hain?")) return;
+  function openStatusModal(recordId) {
+    if (currentRole !== "owner") return;
+    const record = transactionHistory.find(item => item.recordId === recordId);
+    if (!record) return;
 
-      const item = transactionHistory.find(r => r.recordId === recordId);
-      if (!item) return;
+    selectedRecordIdForStatus = recordId;
+    document.getElementById("status-modal-token").textContent = `${record.token} (${record.plate})`;
+    document.getElementById("status-select-dropdown").value = record.status || "Unpaid";
+    document.getElementById("status-modal").classList.add("show");
+  }
 
-      await deleteTransactionFromCloud(item);
-      if (document.getElementById("tab-dashboard").style.display !== "none") {
-        await renderOwnerDashboard();
-      } else {
-        await renderOwnerHistory();
-      }
-      showToast("Transaction deleted from database.");
-    }
+  function closeStatusModal() {
+    selectedRecordIdForStatus = null;
+    document.getElementById("status-modal").classList.remove("show");
+  }
 
-    async function resetAllRecords() {
-      if (currentRole !== "owner") return;
-      if (!confirm("Warning: Kya aap database se tamam tokens ka record khatam (Reset All) karna chahte hain?")) return;
+  async function applyStatusChange() {
+    if (!selectedRecordIdForStatus || currentRole !== "owner") return;
+    const newStatus = document.getElementById("status-select-dropdown").value;
 
-      await resetAllTransactionsInCloud();
+    const item = transactionHistory.find(r => r.recordId === selectedRecordIdForStatus);
+    if (item) {
+      await patchTransactionStatusInCloud(item, newStatus);
       if (document.getElementById("tab-dashboard").style.display !== "none") {
         await renderOwnerDashboard();
       }
       if (document.getElementById("tab-history").style.display !== "none") {
         await renderOwnerHistory();
       }
-      showToast("All records cleared from database.");
+      showToast(`Status updated to "${newStatus}"`);
+    }
+    closeStatusModal();
+  }
+
+  // ==================== 7. CLIENT CREDENTIALS (DEFAULT CLIENT) ====================
+  async function openClientCredModal() {
+    if (currentRole !== "owner") return;
+    await loadClientCredsFromCloud();
+    selectCredType("username");
+    document.getElementById("client-cred-modal").classList.add("show");
+  }
+
+  function closeClientCredModal() {
+    document.getElementById("client-cred-modal").classList.remove("show");
+  }
+
+  function selectCredType(type) {
+    selectedCredType = type;
+    const userBtn = document.getElementById("choice-user-btn");
+    const passBtn = document.getElementById("choice-pass-btn");
+    const label = document.getElementById("cred-field-label");
+    const input = document.getElementById("new-cred-input");
+
+    if (type === "username") {
+      userBtn.classList.add("active");
+      passBtn.classList.remove("active");
+      label.textContent = "NEW CLIENT USERNAME";
+      input.placeholder = "Enter new username for Client";
+      input.value = "";
+    } else {
+      passBtn.classList.add("active");
+      userBtn.classList.remove("active");
+      label.textContent = "NEW CLIENT PASSWORD";
+      input.placeholder = "Enter new password for Client";
+      input.value = "";
+    }
+    input.focus();
+  }
+
+  async function saveClientCredential() {
+    if (currentRole !== "owner") return;
+    const val = document.getElementById("new-cred-input").value.trim();
+    if (!val) {
+      showToast(`Please enter new Client ${selectedCredType}`);
+      return;
     }
 
-    function openStatusModal(recordId) {
-      if (currentRole !== "owner") return;
-      const record = transactionHistory.find(item => item.recordId === recordId);
-      if (!record) return;
-
-      selectedRecordIdForStatus = recordId;
-      document.getElementById("status-modal-token").textContent = `${record.token} (${record.plate})`;
-      document.getElementById("status-select-dropdown").value = record.status || "Unpaid";
-      document.getElementById("status-modal").classList.add("show");
+    if (selectedCredType === "username") {
+      clientCreds.username = val;
+    } else {
+      clientCreds.password = val;
     }
 
-    function closeStatusModal() {
-      selectedRecordIdForStatus = null;
-      document.getElementById("status-modal").classList.remove("show");
-    }
-
-    async function applyStatusChange() {
-      if (!selectedRecordIdForStatus || currentRole !== "owner") return;
-      const newStatus = document.getElementById("status-select-dropdown").value;
-      const item = transactionHistory.find(r => r.recordId === selectedRecordIdForStatus);
-
-      if (item) {
-        await patchTransactionStatusInCloud(item, newStatus);
-        if (document.getElementById("tab-dashboard").style.display !== "none") {
-          await renderOwnerDashboard();
-        }
-        if (document.getElementById("tab-history").style.display !== "none") {
-          await renderOwnerHistory();
-        }
-        showToast(`Status updated to "${newStatus}"`);
-      }
-      closeStatusModal();
-    }
-
-    // ==================== 7. CLIENT CREDENTIALS ====================
-    async function openClientCredModal() {
-      if (currentRole !== "owner") return;
-      await loadClientCredsFromCloud();
-      selectCredType("username");
-      document.getElementById("client-cred-modal").classList.add("show");
-    }
-
-    function closeClientCredModal() {
-      document.getElementById("client-cred-modal").classList.remove("show");
-    }
-
-    function selectCredType(type) {
-      selectedCredType = type;
-      const userBtn = document.getElementById("choice-user-btn");
-      const passBtn = document.getElementById("choice-pass-btn");
-      const label = document.getElementById("cred-field-label");
-      const input = document.getElementById("new-cred-input");
-
-      if (type === "username") {
-        userBtn.classList.add("active");
-        passBtn.classList.remove("active");
-        label.textContent = "NEW CLIENT USERNAME";
-        input.placeholder = "Enter new username for Client";
-        input.value = "";
-      } else {
-        passBtn.classList.add("active");
-        userBtn.classList.remove("active");
-        label.textContent = "NEW CLIENT PASSWORD";
-        input.placeholder = "Enter new password for Client";
-        input.value = "";
-      }
-      input.focus();
-    }
-
-    async function saveClientCredential() {
-      if (currentRole !== "owner") return;
-      const val = document.getElementById("new-cred-input").value.trim();
-
-      if (!val) {
-        showToast(`Please enter new Client ${selectedCredType}`);
-        return;
-      }
-
-      if (selectedCredType === "username") {
-        clientCreds.username = val;
-      } else {
-        clientCreds.password = val;
-      }
-
-      await saveClientCredsToCloud();
-      showToast(`Client ${selectedCredType} updated in database!`);
-      closeClientCredModal();
-    }
-  </script>
+    await saveClientCredsToCloud();
+    showToast(`Client ${selectedCredType} updated in database!`);
+    closeClientCredModal();
+  }
+</script>
 </body>
 </html>
