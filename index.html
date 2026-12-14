@@ -1060,7 +1060,7 @@
 
     <div class="login-footer">
       <div>Government of Pakistan – Fuel Quota System</div>
-      <div>Ver 1.4.0</div>
+      <div>Ver 1.4.1</div>
     </div>
   </div>
 
@@ -1572,10 +1572,14 @@
     </div>
   </div>
 
-  <!-- ==================== 7. CHANGE CLIENT USERNAME / PASSWORD MODAL ==================== -->
+  <!-- ==================== 7. CHANGE CLIENT USERNAME / PASSWORD MODAL (MULTI-USER SELECT) ==================== -->
   <div id="client-cred-modal" class="modal-overlay">
     <div class="modal-box">
-      <div class="modal-title">Update Default Client Credentials</div>
+      <div class="modal-title">Update Client Credentials</div>
+
+      <div class="field-label" style="margin-bottom: 6px;">SELECT CLIENT ACCOUNT</div>
+      <select id="cred-target-account" class="app-select" style="margin-bottom: 14px;" onchange="onTargetAccountChange()"></select>
+
       <div class="field-label" style="margin-bottom: 8px;">CHOOSE FIELD TO UPDATE</div>
       <div class="choice-grid">
         <button type="button" id="choice-user-btn" class="choice-btn active" onclick="selectCredType('username')">
@@ -1585,17 +1589,19 @@
           Password
         </button>
       </div>
+
       <div id="cred-input-wrap">
-        <label id="cred-field-label" class="field-label" for="new-cred-input">NEW CLIENT USERNAME</label>
+        <label id="cred-field-label" class="field-label" for="new-cred-input">NEW USERNAME</label>
         <input
           type="text"
           id="new-cred-input"
           class="app-input"
           style="margin-top: 6px;"
-          placeholder="Enter new client username"
+          placeholder="Enter new username"
           autocomplete="off"
         />
       </div>
+
       <div class="modal-actions">
         <button type="button" class="btn-cancel" onclick="closeClientCredModal()">Cancel</button>
         <button type="button" class="btn-confirm" onclick="saveClientCredential()">Save</button>
@@ -1670,7 +1676,7 @@
     }
     try {
       const res = await fetch(`${getDbBaseUrl()}/transactions.json`);
-      if (!res.ok) throw new Error("Failed to fetch transactions");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (!data) {
         transactionHistory = [];
@@ -1701,7 +1707,7 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(record)
     });
-    if (!res.ok) throw new Error("Failed to save transaction to cloud");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const created = await res.json();
     const savedRecord = { ...record, firebaseKey: created.name };
     transactionHistory.unshift(savedRecord);
@@ -1717,6 +1723,17 @@
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status: newStatus })
+    });
+  }
+
+  async function patchTransactionSubmittedByInCloud(item, newUsername) {
+    item.submittedBy = newUsername;
+    localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(transactionHistory));
+    if (!isCloudEnabled() || !item.firebaseKey) return;
+    await fetch(`${getDbBaseUrl()}/transactions/${item.firebaseKey}.json`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ submittedBy: newUsername })
     });
   }
 
@@ -1767,11 +1784,12 @@
   async function saveClientCredsToCloud() {
     localStorage.setItem(LOCAL_CREDS_KEY, JSON.stringify(clientCreds));
     if (!isCloudEnabled()) return;
-    await fetch(`${getDbBaseUrl()}/clientCredentials.json`, {
+    const res = await fetch(`${getDbBaseUrl()}/clientCredentials.json`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(clientCreds)
     });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
   }
 
   async function loadRegisteredClientsFromCloud() {
@@ -1802,22 +1820,42 @@
   }
 
   async function registerNewClientInCloud(accountObj) {
+    localStorage.setItem(LOCAL_REGISTERED_CLIENTS_KEY, JSON.stringify([...registeredClients, accountObj]));
     if (!isCloudEnabled()) {
       registeredClients.push(accountObj);
-      localStorage.setItem(LOCAL_REGISTERED_CLIENTS_KEY, JSON.stringify(registeredClients));
-      return accountObj;
+      return { saved: accountObj, synced: false, reason: "Offline mode" };
     }
     const res = await fetch(`${getDbBaseUrl()}/clientAccounts.json`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(accountObj)
     });
-    if (!res.ok) throw new Error("Registration failed");
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      throw new Error(`Firebase ${res.status}: ${errText || "Permission denied"}`);
+    }
     const created = await res.json();
     const saved = { ...accountObj, firebaseKey: created.name };
     registeredClients.push(saved);
     localStorage.setItem(LOCAL_REGISTERED_CLIENTS_KEY, JSON.stringify(registeredClients));
-    return saved;
+    return { saved, synced: true };
+  }
+
+  async function updateRegisteredClientInCloud(clientObj) {
+    localStorage.setItem(LOCAL_REGISTERED_CLIENTS_KEY, JSON.stringify(registeredClients));
+    if (!isCloudEnabled() || !clientObj.firebaseKey) return;
+    const payload = {
+      fullName: clientObj.fullName || "",
+      username: clientObj.username,
+      password: clientObj.password,
+      createdAt: clientObj.createdAt || Date.now()
+    };
+    const res = await fetch(`${getDbBaseUrl()}/clientAccounts/${clientObj.firebaseKey}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
   }
 
   window.addEventListener("DOMContentLoaded", async () => {
@@ -1840,7 +1878,7 @@
     const toast = document.getElementById("toast");
     toast.textContent = msg;
     toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 3200);
+    setTimeout(() => toast.classList.remove("show"), 3600);
   }
 
   function showScreen(screenId) {
@@ -1909,7 +1947,7 @@
     }
 
     try {
-      await registerNewClientInCloud({
+      const result = await registerNewClientInCloud({
         fullName,
         username,
         password,
@@ -1920,11 +1958,18 @@
       document.getElementById("username").value = username;
       document.getElementById("password").value = password;
       showScreen("login-screen");
-      showToast("Account ban gaya hai! Ab Sign In karein.");
+      showToast(
+        result.synced
+          ? "Account ban gaya hai! Ab Sign In karein."
+          : "Account local save hua hai (Database sync check karein)."
+      );
     } catch (err) {
+      console.error("Signup error:", err);
+      registeredClients.push({ fullName, username, password, createdAt: Date.now() });
+      localStorage.setItem(LOCAL_REGISTERED_CLIENTS_KEY, JSON.stringify(registeredClients));
       btn.disabled = false;
       btn.textContent = "Create Account";
-      showToast("Account create karne mein masla aaya. Dobara koshish karein.");
+      showToast(`Cloud DB Error: ${err.message}. (Firebase Rules check karein)`);
     }
   }
 
@@ -2488,10 +2533,31 @@
     closeStatusModal();
   }
 
-  // ==================== 7. CLIENT CREDENTIALS (DEFAULT CLIENT) ====================
+  // ==================== 7. CLIENT CREDENTIALS (SELECT ANY CLIENT ACCOUNT) ====================
+  function buildAllClientOptions() {
+    const select = document.getElementById("cred-target-account");
+    const options = [
+      `<option value="__default__">${escapeHtml(clientCreds.username)} (Default Client)</option>`
+    ];
+    registeredClients.forEach((acc, idx) => {
+      const label = acc.fullName
+        ? `${acc.username} (${acc.fullName})`
+        : `${acc.username} (Registered Client)`;
+      options.push(`<option value="reg:${idx}">${escapeHtml(label)}</option>`);
+    });
+    select.innerHTML = options.join("");
+  }
+
+  function onTargetAccountChange() {
+    const input = document.getElementById("new-cred-input");
+    input.value = "";
+    input.focus();
+  }
+
   async function openClientCredModal() {
     if (currentRole !== "owner") return;
-    await loadClientCredsFromCloud();
+    await Promise.all([loadClientCredsFromCloud(), loadRegisteredClientsFromCloud()]);
+    buildAllClientOptions();
     selectCredType("username");
     document.getElementById("client-cred-modal").classList.add("show");
   }
@@ -2510,14 +2576,14 @@
     if (type === "username") {
       userBtn.classList.add("active");
       passBtn.classList.remove("active");
-      label.textContent = "NEW CLIENT USERNAME";
-      input.placeholder = "Enter new username for Client";
+      label.textContent = "NEW USERNAME";
+      input.placeholder = "Enter new username for selected account";
       input.value = "";
     } else {
       passBtn.classList.add("active");
       userBtn.classList.remove("active");
-      label.textContent = "NEW CLIENT PASSWORD";
-      input.placeholder = "Enter new password for Client";
+      label.textContent = "NEW PASSWORD";
+      input.placeholder = "Enter new password for selected account";
       input.value = "";
     }
     input.focus();
@@ -2525,20 +2591,55 @@
 
   async function saveClientCredential() {
     if (currentRole !== "owner") return;
+    const targetVal = document.getElementById("cred-target-account").value;
     const val = document.getElementById("new-cred-input").value.trim();
+
     if (!val) {
-      showToast(`Please enter new Client ${selectedCredType}`);
+      showToast(`Please enter new ${selectedCredType}`);
       return;
     }
 
-    if (selectedCredType === "username") {
-      clientCreds.username = val;
-    } else {
-      clientCreds.password = val;
+    if (selectedCredType === "username" && val.length < 4) {
+      showToast("Username kam az kam 4 characters ka hona chahiye.");
+      return;
     }
 
-    await saveClientCredsToCloud();
-    showToast(`Client ${selectedCredType} updated in database!`);
+    if (targetVal === "__default__") {
+      const oldUser = clientCreds.username;
+      if (selectedCredType === "username") {
+        clientCreds.username = val;
+        await fetchAllTransactionsFromCloud();
+        const matchingTx = transactionHistory.filter(t => t.submittedBy === oldUser);
+        for (const tx of matchingTx) {
+          await patchTransactionSubmittedByInCloud(tx, val);
+        }
+      } else {
+        clientCreds.password = val;
+      }
+      await saveClientCredsToCloud();
+    } else if (targetVal.startsWith("reg:")) {
+      const idx = Number(targetVal.split(":")[1]);
+      const clientObj = registeredClients[idx];
+      if (!clientObj) return;
+      const oldUser = clientObj.username;
+
+      if (selectedCredType === "username") {
+        clientObj.username = val;
+        await fetchAllTransactionsFromCloud();
+        const matchingTx = transactionHistory.filter(t => t.submittedBy === oldUser);
+        for (const tx of matchingTx) {
+          await patchTransactionSubmittedByInCloud(tx, val);
+        }
+      } else {
+        clientObj.password = val;
+      }
+      await updateRegisteredClientInCloud(clientObj);
+    }
+
+    if (document.getElementById("tab-history").style.display !== "none") {
+      await renderOwnerHistory();
+    }
+    showToast(`Selected account ${selectedCredType} updated!`);
     closeClientCredModal();
   }
 </script>
