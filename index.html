@@ -351,6 +351,49 @@
       flex-shrink: 0;
     }
 
+    /* Client Hub Cards */
+    .hub-card-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.15s, transform 0.1s;
+    }
+
+    .hub-card-btn:active {
+      transform: scale(0.99);
+      border-color: var(--primary-blue);
+    }
+
+    .hub-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 3px;
+    }
+
+    .hub-sub {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    .hub-arrow {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-amber);
+      flex-shrink: 0;
+    }
+
     .field-label {
       font-size: 11.5px;
       font-weight: 700;
@@ -681,6 +724,77 @@
     .dash-btn-amber { background: var(--accent-amber); color: #ffffff; }
     .dash-btn-soft { background: #eef2ff; color: var(--primary-blue); border: 1px solid #c7d2fe; }
     .dash-btn-danger { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+
+    /* History Filter Chips */
+    .filter-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .filter-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .filter-chip {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary-blue);
+      color: #ffffff;
+      border-color: var(--primary-blue);
+    }
+
+    .filter-chip.status-chip.active {
+      background: var(--accent-amber);
+      color: #ffffff;
+      border-color: var(--accent-amber);
+    }
+
+    /* Marketplace Card & Payment Guide */
+    .market-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .btn-buy-sm {
+      background: var(--accent-amber);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pay-guide-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.5px;
+      color: #78350f;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
 
     /* ==================== MODALS ==================== */
     .modal-overlay {
@@ -1168,6 +1282,51 @@
     </div>
   </div>
 
+  <!-- ==================== 1C. CLIENT SERVICES HUB (AFTER TERMS & CONDITIONS) ==================== -->
+  <div id="client-hub-screen" class="screen">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <span class="top-bar-title">Client Services</span>
+        <span id="hub-role-badge" class="role-pill">CLIENT</span>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" onclick="openClientHistoryDirect()">My History</button>
+        <button class="header-btn" onclick="logout()">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="scroll-content">
+      <div class="card" style="padding: 14px; margin-bottom: 14px;">
+        <div class="field-label" style="margin-bottom: 4px;">SELECT A SERVICE SECTION</div>
+        <div class="field-hint" style="margin-bottom: 0;">Apna matlooba option select karein</div>
+      </div>
+
+      <button type="button" class="hub-card-btn" onclick="openClientSellTokenFlow()">
+        <div>
+          <div class="hub-title">1. Sell Token</div>
+          <div class="hub-sub">Payment account details aur purana token verification / dispense system</div>
+        </div>
+        <span class="hub-arrow">→</span>
+      </button>
+
+      <button type="button" class="hub-card-btn" onclick="openPurchaseListView('token')">
+        <div>
+          <div class="hub-title">2. Purchase Token</div>
+          <div class="hub-sub">Owner ke Sell Token cards dekhein (Token Number & Till ID) aur buy order dein</div>
+        </div>
+        <span class="hub-arrow">→</span>
+      </button>
+
+      <button type="button" class="hub-card-btn" onclick="openPurchaseListView('info')">
+        <div>
+          <div class="hub-title">3. Purchase Vehicle Info</div>
+          <div class="hub-sub">Owner ke Sell Vehicle Info cards dekhein (Vehicle Number & Till ID) aur buy order dein</div>
+        </div>
+        <span class="hub-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
   <!-- ==================== 2. PAYMENT ACCOUNT DETAILS SCREEN ==================== -->
   <div id="account-screen" class="screen">
     <header class="top-bar">
@@ -1175,7 +1334,10 @@
         <span class="top-bar-title">Payment Account Details</span>
         <span id="acc-role-badge" class="role-pill">CLIENT</span>
       </div>
-      <button class="header-btn" onclick="logout()">Sign Out</button>
+      <div class="header-actions">
+        <button id="btn-acc-back-hub" class="header-btn" style="display:none;" onclick="showScreen('client-hub-screen')">Services</button>
+        <button class="header-btn" onclick="logout()">Sign Out</button>
+      </div>
     </header>
 
     <div class="scroll-content">
@@ -1267,6 +1429,7 @@
         <span id="main-role-badge" class="role-pill">OWNER</span>
       </div>
       <div class="header-actions">
+        <button id="btn-client-services-top" class="header-btn" style="display:none;" onclick="showScreen('client-hub-screen')">Services</button>
         <button id="btn-edit-acc" class="header-btn" onclick="openAccountScreen()">Payment Acc</button>
         <button class="header-btn" onclick="logout()">Sign Out</button>
       </div>
@@ -1307,12 +1470,18 @@
       </div>
 
       <div class="card" style="padding: 14px;">
-        <div class="field-label" style="margin-bottom: 10px;">QUICK CONTROLS</div>
+        <div class="field-label" style="margin-bottom: 10px;">SELL LISTINGS & CONTROLS</div>
         <div class="dash-actions-grid">
-          <button type="button" class="dash-btn dash-btn-amber" onclick="switchTab('new')">
+          <button type="button" class="dash-btn dash-btn-amber" onclick="openSellTokenForm()">
+            Sell Token
+          </button>
+          <button type="button" class="dash-btn dash-btn-primary" onclick="openSellVehicleInfoForm()">
+            Sell Vehicle Info
+          </button>
+          <button type="button" class="dash-btn dash-btn-soft" onclick="switchTab('new')">
             New Token Entry
           </button>
-          <button type="button" class="dash-btn dash-btn-primary" onclick="switchTab('history')">
+          <button type="button" class="dash-btn dash-btn-soft" onclick="switchTab('history')">
             History
           </button>
           <button type="button" class="dash-btn dash-btn-soft" onclick="openClientCredModal()">
@@ -1323,6 +1492,127 @@
           </button>
         </div>
       </div>
+    </div>
+
+    <!-- OWNER SELL TOKEN FORM -->
+    <div id="tab-sell-token" class="scroll-content" style="display: none;">
+      <div class="card">
+        <div class="badge-row" style="margin-bottom: 12px;">
+          <span class="valid-badge" style="background:#eef2ff; border-color:#c7d2fe; color:#14369b;">OWNER - SELL TOKEN</span>
+        </div>
+
+        <div class="field-label">VEHICLE NUMBER</div>
+        <div class="field-hint">Vehicle number likhein (e.g., LEA-7234)</div>
+        <input
+          type="text"
+          id="sell-tok-vehicle"
+          class="app-input"
+          placeholder="e.g., LEA-7234"
+          oninput="this.value = this.value.toUpperCase();"
+        />
+
+        <div class="divider"></div>
+
+        <div class="field-label">TOKEN NUMBER</div>
+        <div class="field-hint">10-digit token number likhein</div>
+        <input
+          type="text"
+          id="sell-tok-number"
+          class="app-input"
+          maxlength="10"
+          inputmode="numeric"
+          placeholder="10-digit token number"
+          oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10);"
+        />
+
+        <div class="divider"></div>
+
+        <div class="field-label">TILL ID</div>
+        <div class="field-hint">Apni Till ID likhein</div>
+        <input
+          type="text"
+          id="sell-tok-till"
+          class="app-input"
+          placeholder="e.g., TILL-98765"
+          autocomplete="off"
+        />
+      </div>
+
+      <button type="button" class="btn-amber" onclick="submitOwnerSellToken()">
+        Submit Sell Token (Unpaid)
+      </button>
+      <button type="button" class="btn-cancel" style="width:100%; margin-top:10px;" onclick="switchTab('dashboard')">
+        Back to Dashboard
+      </button>
+    </div>
+
+    <!-- OWNER SELL VEHICLE INFO FORM -->
+    <div id="tab-sell-info" class="scroll-content" style="display: none;">
+      <div class="card">
+        <div class="badge-row" style="margin-bottom: 12px;">
+          <span class="valid-badge" style="background:#eef2ff; border-color:#c7d2fe; color:#14369b;">OWNER - SELL VEHICLE INFO</span>
+        </div>
+
+        <div class="field-label">VEHICLE NUMBER</div>
+        <div class="field-hint">Vehicle number likhein</div>
+        <input
+          type="text"
+          id="sell-info-vehicle"
+          class="app-input"
+          placeholder="e.g., ABC-123"
+          oninput="this.value = this.value.toUpperCase();"
+        />
+
+        <div class="divider"></div>
+
+        <div class="field-label">REGISTRATION DATE</div>
+        <div class="field-hint">Registration date select ya likhein</div>
+        <input
+          type="date"
+          id="sell-info-regdate"
+          class="app-input"
+        />
+
+        <div class="divider"></div>
+
+        <div class="field-label">PROVINCE CODE</div>
+        <div class="field-hint">Province code likhein ya select karein (e.g., ICT, PUN, SND, KPK, BAL)</div>
+        <input
+          type="text"
+          id="sell-info-province"
+          class="app-input"
+          placeholder="e.g., ICT / PUN / SND / KPK / BAL"
+          oninput="this.value = this.value.toUpperCase();"
+        />
+
+        <div class="divider"></div>
+
+        <div class="field-label">TILL ID</div>
+        <div class="field-hint">Apni Till ID likhein</div>
+        <input
+          type="text"
+          id="sell-info-till"
+          class="app-input"
+          placeholder="e.g., TILL-98765"
+          autocomplete="off"
+        />
+      </div>
+
+      <button type="button" class="btn-amber" onclick="submitOwnerSellVehicleInfo()">
+        Submit Vehicle Info (Unpaid)
+      </button>
+      <button type="button" class="btn-cancel" style="width:100%; margin-top:10px;" onclick="switchTab('dashboard')">
+        Back to Dashboard
+      </button>
+    </div>
+
+    <!-- CLIENT PURCHASE LIST VIEW (PURCHASE TOKEN / PURCHASE VEHICLE INFO) -->
+    <div id="tab-purchase-list" class="scroll-content" style="display: none;">
+      <div class="history-header-bar">
+        <div id="purchase-list-heading" class="field-label" style="margin: 0;">AVAILABLE ITEMS</div>
+        <span id="purchase-list-count" class="history-count-badge">0 Items</span>
+      </div>
+      <div id="purchase-cards-container"></div>
     </div>
 
     <!-- TAB 1: NEW TRANSACTION (Token Details & Fuel Dispense) -->
@@ -1411,7 +1701,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: HISTORY (OWNER + CLIENT OWN TOKENS) -->
+    <!-- TAB 2: HISTORY (OWNER + CLIENT OWN TOKENS & ORDERS) -->
     <div id="tab-history" class="scroll-content" style="display: none;">
       <div id="owner-toolbar-wrap" class="owner-toolbar" style="display: none;">
         <button type="button" class="btn-cred-manage" onclick="openClientCredModal()">
@@ -1420,6 +1710,24 @@
         <button type="button" class="btn-reset-all" onclick="resetAllRecords()">
           Reset All
         </button>
+      </div>
+
+      <!-- Owner Parent & Child Filters -->
+      <div id="owner-filters-wrap" class="filter-panel" style="display: none;">
+        <div class="field-label" style="margin-bottom: 2px;">CATEGORY FILTERS</div>
+        <div class="filter-chips-row">
+          <button type="button" class="filter-chip parent-chip active" data-parent="all" onclick="setParentFilter('all')">All</button>
+          <button type="button" class="filter-chip parent-chip" data-parent="purchase" onclick="setParentFilter('purchase')">Purchase Cards</button>
+          <button type="button" class="filter-chip parent-chip" data-parent="sell_token" onclick="setParentFilter('sell_token')">Sell Cards</button>
+          <button type="button" class="filter-chip parent-chip" data-parent="sell_info" onclick="setParentFilter('sell_info')">Sell Info Cards</button>
+        </div>
+
+        <div class="field-label" style="margin-top: 10px; margin-bottom: 2px;">STATUS FILTERS</div>
+        <div class="filter-chips-row">
+          <button type="button" class="filter-chip status-chip active" data-status="all" onclick="setStatusFilter('all')">All Status</button>
+          <button type="button" class="filter-chip status-chip" data-status="Paid" onclick="setStatusFilter('Paid')">Paid</button>
+          <button type="button" class="filter-chip status-chip" data-status="Unpaid" onclick="setStatusFilter('Unpaid')">Unpaid</button>
+        </div>
       </div>
 
       <div class="history-header-bar">
@@ -1500,13 +1808,19 @@
     </div>
   </div>
 
-  <!-- ==================== 5. CHANGE STATUS MODAL (OWNER ONLY) ==================== -->
+  <!-- ==================== 5. CHANGE STATUS MODAL (OWNER ONLY + BUYER DROPDOWN) ==================== -->
   <div id="status-modal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-title">Change Token Status</div>
       <div style="font-size: 13px; color: #64748b; margin-bottom: 10px; text-align: center;">
-        Token: <strong id="status-modal-token" style="color: #0f172a;">-</strong>
+        Item: <strong id="status-modal-token" style="color: #0f172a;">-</strong>
       </div>
+
+      <div id="status-buyer-select-wrap" style="display: none; margin-bottom: 12px;">
+        <div class="field-label">SELECT BUYER ACCOUNT (WHO ORDERED)</div>
+        <select id="status-buyer-dropdown" class="app-select" style="margin-top: 6px;"></select>
+      </div>
+
       <div class="field-label">SELECT NEW STATUS</div>
       <select id="status-select-dropdown" class="app-select" style="margin-top: 6px;">
         <option value="Paid">Paid</option>
@@ -1526,53 +1840,14 @@
   <div id="detail-modal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-title">Full Transaction Details</div>
-      <div class="modal-row">
-        <span class="r-key">Status</span>
-        <span id="det-status" class="status-badge status-Unpaid">Unpaid</span>
-      </div>
-      <div class="modal-row">
-        <span class="r-key">Submitted By</span>
-        <span id="det-user" class="r-val">-</span>
-      </div>
-      <div class="modal-row">
-        <span class="r-key">Record ID</span>
-        <span id="det-id" class="r-val">-</span>
-      </div>
-      <div class="modal-row">
-        <span class="r-key">Vehicle Number</span>
-        <span id="det-plate" class="r-val">-</span>
-      </div>
-      <div class="modal-row">
-        <span class="r-key">Token Number</span>
-        <span id="det-token" class="r-val" style="color:#14369b;">-</span>
-      </div>
-      <div class="modal-row">
-        <span class="r-key">Account Holder</span>
-        <span id="det-holder" class="r-val">-</span>
-      </div>
-      <div class="modal-row">
-        <span class="r-key">Account Type</span>
-        <span id="det-wtype" class="r-val">-</span>
-      </div>
-      <div class="modal-row">
-        <span class="r-key">Account Number</span>
-        <span id="det-wnum" class="r-val">-</span>
-      </div>
-      <div class="modal-row">
-        <span class="r-key">Fuel Volume</span>
-        <span id="det-volume" class="r-val">-</span>
-      </div>
-      <div class="modal-row">
-        <span class="r-key">Date & Time</span>
-        <span id="det-time" class="r-val">-</span>
-      </div>
+      <div id="det-dynamic-rows"></div>
       <button type="button" class="btn-verify" style="width: 100%; margin-top: 16px;" onclick="closeDetailModal()">
         Close
       </button>
     </div>
   </div>
 
-  <!-- ==================== 7. CHANGE CLIENT USERNAME / PASSWORD MODAL (MULTI-USER SELECT) ==================== -->
+  <!-- ==================== 7. CHANGE CLIENT USERNAME / PASSWORD MODAL ==================== -->
   <div id="client-cred-modal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-title">Update Client Credentials</div>
@@ -1608,6 +1883,56 @@
       </div>
     </div>
   </div>
+
+  <!-- ==================== 8. CLIENT BUY PAYMENT & TID MODAL ==================== -->
+  <div id="buy-order-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Buy Order & Payment</div>
+
+      <div class="pay-guide-box">
+        <strong>Payment Karne Ka Tariqa:</strong><br/>
+        1. Niche di gayi <strong>Till ID</strong> par matlooba payment send karein.<br/>
+        2. <strong>Proceed</strong> button dabayein aur payment ki <strong>TID</strong> (Transaction ID) enter karke submit karein.
+      </div>
+
+      <div class="modal-row">
+        <span class="r-key">Item Type</span>
+        <span id="buy-mod-type" class="r-val">-</span>
+      </div>
+      <div class="modal-row">
+        <span class="r-key">Till ID</span>
+        <span id="buy-mod-till" class="r-val" style="color:#14369b;">-</span>
+      </div>
+      <div id="buy-mod-ref-row" class="modal-row">
+        <span id="buy-mod-ref-label" class="r-key">Reference</span>
+        <span id="buy-mod-ref-val" class="r-val">-</span>
+      </div>
+
+      <button type="button" id="btn-buy-proceed" class="btn-amber" style="margin-top:14px;" onclick="revealBuyTidStep()">
+        Proceed
+      </button>
+
+      <div id="buy-tid-step" style="display: none; margin-top: 14px;">
+        <div class="field-label">PAYMENT TID (TRANSACTION ID)</div>
+        <div class="field-hint">Apni payment ki TID likhein</div>
+        <input
+          type="text"
+          id="buy-tid-input"
+          class="app-input"
+          placeholder="e.g., TID-84920194"
+          autocomplete="off"
+        />
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeBuyOrderModal()">Cancel</button>
+          <button type="button" class="btn-confirm" onclick="submitBuyOrderTid()">Submit Order</button>
+        </div>
+      </div>
+
+      <div id="buy-cancel-only-wrap" style="margin-top: 10px;">
+        <button type="button" class="btn-cancel" style="width:100%;" onclick="closeBuyOrderModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1638,12 +1963,24 @@
   let selectedRecordIdForStatus = null;
   let selectedCredType = "username";
 
+  // New state for filters, marketplace, and orders
+  let ownerParentFilter = "all";
+  let ownerStatusFilter = "all";
+  let currentPurchaseMode = "token"; // "token" | "info"
+  let pendingBuyListingId = null;
+
   function syncNavVisibility() {
     const accDashBtn = document.getElementById("acc-nav-dashboard");
     const mainDashBtn = document.getElementById("nav-dashboard");
     const isOwner = currentRole === "owner";
     if (accDashBtn) accDashBtn.style.display = isOwner ? "flex" : "none";
     if (mainDashBtn) mainDashBtn.style.display = isOwner ? "flex" : "none";
+
+    const accHubBtn = document.getElementById("btn-acc-back-hub");
+    const mainHubBtn = document.getElementById("btn-client-services-top");
+    const isClient = currentRole === "client";
+    if (accHubBtn) accHubBtn.style.display = isClient ? "inline-block" : "none";
+    if (mainHubBtn) mainHubBtn.style.display = isClient ? "inline-block" : "none";
   }
 
   function isCloudEnabled() {
@@ -1657,6 +1994,20 @@
   function getTodayDateKey(ts = Date.now()) {
     const d = new Date(ts);
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function formatNowReadable() {
+    const now = new Date();
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
+    let hours = now.getHours();
+    const ampm = hours >= 12 ? "pm" : "am";
+    hours = hours % 12 || 12;
+    const mins = String(now.getMinutes()).padStart(2, "0");
+    return {
+      formattedTime: `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}, ${hours}:${mins} ${ampm}`,
+      dateKey: getTodayDateKey(now.getTime()),
+      timestamp: now.getTime()
+    };
   }
 
   function escapeHtml(str) {
@@ -1715,26 +2066,23 @@
     return savedRecord;
   }
 
-  async function patchTransactionStatusInCloud(item, newStatus) {
-    item.status = newStatus;
+  async function patchTransactionInCloud(item, patchObj) {
+    Object.assign(item, patchObj);
     localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(transactionHistory));
     if (!isCloudEnabled() || !item.firebaseKey) return;
     await fetch(`${getDbBaseUrl()}/transactions/${item.firebaseKey}.json`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status: newStatus })
+      body: JSON.stringify(patchObj)
     });
   }
 
+  async function patchTransactionStatusInCloud(item, newStatus) {
+    await patchTransactionInCloud(item, { status: newStatus });
+  }
+
   async function patchTransactionSubmittedByInCloud(item, newUsername) {
-    item.submittedBy = newUsername;
-    localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(transactionHistory));
-    if (!isCloudEnabled() || !item.firebaseKey) return;
-    await fetch(`${getDbBaseUrl()}/transactions/${item.firebaseKey}.json`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ submittedBy: newUsername })
-    });
+    await patchTransactionInCloud(item, { submittedBy: newUsername });
   }
 
   async function deleteTransactionFromCloud(item) {
@@ -2019,13 +2367,25 @@
       return;
     }
     syncNavVisibility();
+    showScreen("client-hub-screen");
+  }
+
+  function openClientSellTokenFlow() {
+    syncNavVisibility();
     showScreen("account-screen");
+  }
+
+  function openClientHistoryDirect() {
+    showScreen("main-screen");
+    switchTab("history");
   }
 
   function setupRoleUI() {
     const label = currentRole === "owner" ? "OWNER" : `CLIENT (${loggedInUsername})`;
     document.getElementById("acc-role-badge").textContent = label;
     document.getElementById("main-role-badge").textContent = label;
+    const hubBadge = document.getElementById("hub-role-badge");
+    if (hubBadge) hubBadge.textContent = label;
     syncNavVisibility();
     refreshPaymentStrip();
   }
@@ -2087,10 +2447,18 @@
     openTokenDetailsView();
   }
 
-  function openTokenDetailsView() {
+  function hideAllMainTabs() {
     document.getElementById("tab-dashboard").style.display = "none";
-    document.getElementById("tab-transaction").style.display = "block";
+    document.getElementById("tab-transaction").style.display = "none";
     document.getElementById("tab-history").style.display = "none";
+    document.getElementById("tab-sell-token").style.display = "none";
+    document.getElementById("tab-sell-info").style.display = "none";
+    document.getElementById("tab-purchase-list").style.display = "none";
+  }
+
+  function openTokenDetailsView() {
+    hideAllMainTabs();
+    document.getElementById("tab-transaction").style.display = "block";
 
     document.getElementById("nav-dashboard").classList.remove("active");
     document.getElementById("nav-new").classList.add("active");
@@ -2189,18 +2557,12 @@
   async function confirmDispensing() {
     closeConfirmModal();
 
-    const now = new Date();
-    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
-    let hours = now.getHours();
-    const ampm = hours >= 12 ? "pm" : "am";
-    hours = hours % 12 || 12;
-    const mins = String(now.getMinutes()).padStart(2, "0");
-    const formattedTime = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}, ${hours}:${mins} ${ampm}`;
-
+    const t = formatNowReadable();
     const recordId = "TX-" + Date.now().toString().slice(-6) + "-" + Math.floor(100 + Math.random() * 900);
 
     const newRecord = {
       recordId: recordId,
+      recordType: "purchase",
       submittedBy: loggedInUsername || "unknown",
       submittedRole: currentRole || "client",
       token: activeTokenData.token,
@@ -2209,9 +2571,9 @@
       holderName: paymentAccount.holderName,
       walletType: paymentAccount.walletType,
       accountNumber: paymentAccount.accountNumber,
-      dateTime: formattedTime,
-      dateKey: getTodayDateKey(now.getTime()),
-      timestamp: Date.now(),
+      dateTime: t.formattedTime,
+      dateKey: t.dateKey,
+      timestamp: t.timestamp,
       volume: activeTokenData.liters.toFixed(1) + " L",
       status: "Unpaid"
     };
@@ -2236,6 +2598,278 @@
     }
   }
 
+  // ==================== 4B. OWNER SELL TOKEN & SELL VEHICLE INFO ====================
+  function openSellTokenForm() {
+    if (currentRole !== "owner") return;
+    hideAllMainTabs();
+    document.getElementById("tab-sell-token").style.display = "block";
+    document.getElementById("header-title").textContent = "Sell Token";
+    document.getElementById("sell-tok-vehicle").value = "";
+    document.getElementById("sell-tok-number").value = "";
+    document.getElementById("sell-tok-till").value = "";
+  }
+
+  function openSellVehicleInfoForm() {
+    if (currentRole !== "owner") return;
+    hideAllMainTabs();
+    document.getElementById("tab-sell-info").style.display = "block";
+    document.getElementById("header-title").textContent = "Sell Vehicle Info";
+    document.getElementById("sell-info-vehicle").value = "";
+    document.getElementById("sell-info-regdate").value = "";
+    document.getElementById("sell-info-province").value = "";
+    document.getElementById("sell-info-till").value = "";
+  }
+
+  async function submitOwnerSellToken() {
+    if (currentRole !== "owner") return;
+    const plate = document.getElementById("sell-tok-vehicle").value.trim().toUpperCase();
+    const token = document.getElementById("sell-tok-number").value.trim();
+    const tillId = document.getElementById("sell-tok-till").value.trim();
+
+    if (!plate) {
+      showToast("Vehicle number likhna zaroori hai.");
+      return;
+    }
+    if (!/^\d{10}$/.test(token)) {
+      showToast("Token number 10 digits ka hona chahiye.");
+      return;
+    }
+    if (!tillId) {
+      showToast("Till ID likhna zaroori hai.");
+      return;
+    }
+
+    const t = formatNowReadable();
+    const recordId = "ST-" + Date.now().toString().slice(-6) + "-" + Math.floor(100 + Math.random() * 900);
+
+    const record = {
+      recordId,
+      recordType: "sell_token",
+      submittedBy: loggedInUsername || "owner",
+      submittedRole: "owner",
+      plate,
+      token,
+      tillId,
+      orders: [],
+      paidToUser: null,
+      dateTime: t.formattedTime,
+      dateKey: t.dateKey,
+      timestamp: t.timestamp,
+      status: "Unpaid"
+    };
+
+    try {
+      await pushTransactionToCloud(record);
+      showToast("Sell Token submitted with Unpaid status!");
+      await switchTab("history");
+    } catch (err) {
+      showToast("Database save error!");
+    }
+  }
+
+  async function submitOwnerSellVehicleInfo() {
+    if (currentRole !== "owner") return;
+    const plate = document.getElementById("sell-info-vehicle").value.trim().toUpperCase();
+    const regDate = document.getElementById("sell-info-regdate").value.trim();
+    const provinceCode = document.getElementById("sell-info-province").value.trim().toUpperCase();
+    const tillId = document.getElementById("sell-info-till").value.trim();
+
+    if (!plate) {
+      showToast("Vehicle number likhna zaroori hai.");
+      return;
+    }
+    if (!regDate) {
+      showToast("Registration date likhna zaroori hai.");
+      return;
+    }
+    if (!provinceCode) {
+      showToast("Province code likhna zaroori hai.");
+      return;
+    }
+    if (!tillId) {
+      showToast("Till ID likhna zaroori hai.");
+      return;
+    }
+
+    const t = formatNowReadable();
+    const recordId = "SV-" + Date.now().toString().slice(-6) + "-" + Math.floor(100 + Math.random() * 900);
+
+    const record = {
+      recordId,
+      recordType: "sell_info",
+      submittedBy: loggedInUsername || "owner",
+      submittedRole: "owner",
+      plate,
+      regDate,
+      provinceCode,
+      tillId,
+      orders: [],
+      paidToUser: null,
+      dateTime: t.formattedTime,
+      dateKey: t.dateKey,
+      timestamp: t.timestamp,
+      status: "Unpaid"
+    };
+
+    try {
+      await pushTransactionToCloud(record);
+      showToast("Sell Vehicle Info submitted with Unpaid status!");
+      await switchTab("history");
+    } catch (err) {
+      showToast("Database save error!");
+    }
+  }
+
+  // ==================== 4C. CLIENT PURCHASE TOKEN & PURCHASE VEHICLE INFO ====================
+  async function openPurchaseListView(mode) {
+    currentPurchaseMode = mode;
+    showScreen("main-screen");
+    hideAllMainTabs();
+    document.getElementById("tab-purchase-list").style.display = "block";
+    document.getElementById("nav-dashboard").classList.remove("active");
+    document.getElementById("nav-new").classList.remove("active");
+    document.getElementById("nav-history").classList.remove("active");
+
+    document.getElementById("header-title").textContent =
+      mode === "token" ? "Purchase Token" : "Purchase Vehicle Info";
+    document.getElementById("purchase-list-heading").textContent =
+      mode === "token" ? "AVAILABLE TOKENS FOR SALE" : "AVAILABLE VEHICLE INFO FOR SALE";
+
+    await renderPurchaseList();
+  }
+
+  async function renderPurchaseList() {
+    const container = document.getElementById("purchase-cards-container");
+    const countBadge = document.getElementById("purchase-list-count");
+    container.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13px;">Loading items...</div>`;
+
+    await fetchAllTransactionsFromCloud();
+
+    const targetType = currentPurchaseMode === "token" ? "sell_token" : "sell_info";
+    // Show items that haven't been permanently assigned to another user as Paid
+    const availableItems = transactionHistory
+      .filter(item => {
+        if (item.recordType !== targetType) return false;
+        if (item.paidToUser && item.paidToUser !== loggedInUsername) return false;
+        return true;
+      })
+      .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+    countBadge.textContent = `${availableItems.length} Item${availableItems.length === 1 ? "" : "s"}`;
+
+    if (availableItems.length === 0) {
+      container.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13.5px;">Is waqt koi item purchase ke liye available nahi hai.</div>`;
+      return;
+    }
+
+    container.innerHTML = availableItems
+      .map(item => {
+        const isToken = targetType === "sell_token";
+        const primaryFieldLabel = isToken ? "Token Number" : "Vehicle Number";
+        const primaryFieldVal = isToken ? item.token : item.plate;
+        const alreadyPaidToMe = item.paidToUser === loggedInUsername;
+
+        return `
+          <div class="market-card">
+            <div class="h-top">
+              <div>
+                <div style="font-size:11px; color:#64748b; font-weight:700; text-transform:uppercase;">${escapeHtml(primaryFieldLabel)}</div>
+                <div class="h-plate" style="color:var(--primary-blue); margin-top:2px;">${escapeHtml(primaryFieldVal)}</div>
+              </div>
+              ${
+                alreadyPaidToMe
+                  ? `<span class="status-badge status-Paid">Paid</span>`
+                  : `<button type="button" class="btn-buy-sm" onclick="openBuyOrderModal('${escapeHtml(item.recordId)}')">Buy</button>`
+              }
+            </div>
+            <div class="h-detail-row">
+              <span class="h-label">Till ID:</span>
+              <span class="h-token-badge">${escapeHtml(item.tillId || "-")}</span>
+            </div>
+            ${
+              alreadyPaidToMe
+                ? `<div class="h-tap-hint" style="color:#15803d;">Payment confirmed! Details History mein dekhein.</div>`
+                : ""
+            }
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function openBuyOrderModal(recordId) {
+    const item = transactionHistory.find(r => r.recordId === recordId);
+    if (!item) return;
+
+    pendingBuyListingId = recordId;
+    const isToken = item.recordType === "sell_token";
+
+    document.getElementById("buy-mod-type").textContent = isToken ? "Purchase Token" : "Purchase Vehicle Info";
+    document.getElementById("buy-mod-till").textContent = item.tillId || "-";
+    document.getElementById("buy-mod-ref-label").textContent = isToken ? "Token Number" : "Vehicle Number";
+    document.getElementById("buy-mod-ref-val").textContent = isToken ? item.token : item.plate;
+
+    document.getElementById("btn-buy-proceed").style.display = "block";
+    document.getElementById("buy-tid-step").style.display = "none";
+    document.getElementById("buy-cancel-only-wrap").style.display = "block";
+    document.getElementById("buy-tid-input").value = "";
+
+    document.getElementById("buy-order-modal").classList.add("show");
+  }
+
+  function revealBuyTidStep() {
+    document.getElementById("btn-buy-proceed").style.display = "none";
+    document.getElementById("buy-cancel-only-wrap").style.display = "none";
+    document.getElementById("buy-tid-step").style.display = "block";
+    document.getElementById("buy-tid-input").focus();
+  }
+
+  function closeBuyOrderModal() {
+    pendingBuyListingId = null;
+    document.getElementById("buy-order-modal").classList.remove("show");
+  }
+
+  async function submitBuyOrderTid() {
+    if (!pendingBuyListingId || currentRole !== "client") return;
+    const tid = document.getElementById("buy-tid-input").value.trim();
+    if (!tid) {
+      showToast("Payment TID likhna zaroori hai.");
+      return;
+    }
+
+    await fetchAllTransactionsFromCloud();
+    const item = transactionHistory.find(r => r.recordId === pendingBuyListingId);
+    if (!item) {
+      closeBuyOrderModal();
+      return;
+    }
+
+    const t = formatNowReadable();
+    const ordersList = Array.isArray(item.orders) ? [...item.orders] : [];
+    const existingIdx = ordersList.findIndex(o => o.username === loggedInUsername);
+    const orderEntry = {
+      username: loggedInUsername,
+      tid,
+      dateTime: t.formattedTime,
+      timestamp: t.timestamp
+    };
+
+    if (existingIdx >= 0) {
+      ordersList[existingIdx] = orderEntry;
+    } else {
+      ordersList.push(orderEntry);
+    }
+
+    try {
+      await patchTransactionInCloud(item, { orders: ordersList });
+      closeBuyOrderModal();
+      showToast("Order submit ho gaya! Aapka username owner ko bhej diya gaya hai.");
+      await switchTab("history");
+    } catch (err) {
+      showToast("Order submit karne mein masla aaya.");
+    }
+  }
+
   // ==================== 5. TABS & OWNER DASHBOARD ====================
   async function switchTab(tab) {
     const dashTab = document.getElementById("tab-dashboard");
@@ -2248,9 +2882,8 @@
 
     if (tab === "dashboard" && currentRole === "owner") {
       showScreen("main-screen");
+      hideAllMainTabs();
       dashTab.style.display = "block";
-      txTab.style.display = "none";
-      histTab.style.display = "none";
 
       navDash.classList.add("active");
       navNew.classList.remove("active");
@@ -2262,16 +2895,17 @@
       navNew.classList.add("active");
       navHist.classList.remove("active");
 
-      dashTab.style.display = "none";
-      txTab.style.display = "none";
-      histTab.style.display = "none";
+      hideAllMainTabs();
       resetVerification();
       syncNavVisibility();
-      showScreen("account-screen");
+      if (currentRole === "client") {
+        showScreen("client-hub-screen");
+      } else {
+        showScreen("account-screen");
+      }
     } else {
       showScreen("main-screen");
-      dashTab.style.display = "none";
-      txTab.style.display = "none";
+      hideAllMainTabs();
       histTab.style.display = "block";
 
       navDash.classList.remove("active");
@@ -2281,12 +2915,14 @@
       if (currentRole === "client") {
         document.getElementById("header-title").textContent = "My Token History";
         document.getElementById("owner-toolbar-wrap").style.display = "none";
-        document.getElementById("history-heading-label").textContent = "MY SUBMITTED TOKENS (LIVE STATUS)";
+        document.getElementById("owner-filters-wrap").style.display = "none";
+        document.getElementById("history-heading-label").textContent = "MY TOKENS & ORDERS (LIVE STATUS)";
         await renderClientHistory();
       } else {
         document.getElementById("header-title").textContent = "Token History";
         document.getElementById("owner-toolbar-wrap").style.display = "grid";
-        document.getElementById("history-heading-label").textContent = "ALL POSTED TOKENS (NEWEST TOP)";
+        document.getElementById("owner-filters-wrap").style.display = "block";
+        document.getElementById("history-heading-label").textContent = "ALL POSTED TOKENS & LISTINGS (NEWEST TOP)";
         await renderOwnerHistory();
       }
     }
@@ -2319,55 +2955,130 @@
     document.getElementById("dash-today-earning").textContent = `Rs. ${earningToday.toLocaleString()}`;
   }
 
-  // ==================== 6A. CLIENT HISTORY (ONLY OWN TOKENS, READ-ONLY STATUS) ====================
+  // ==================== 6A. CLIENT HISTORY (OWN TOKENS + BUY ORDERS) ====================
   async function renderClientHistory() {
     const list = document.getElementById("history-list");
     const countBadge = document.getElementById("history-count");
-    list.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13px;">Loading your tokens...</div>`;
+    list.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13px;">Loading your tokens & orders...</div>`;
 
     await fetchAllTransactionsFromCloud();
 
-    const myTokens = transactionHistory
-      .filter(item => (item.submittedBy || "") === loggedInUsername)
-      .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    const myEntries = [];
 
-    countBadge.textContent = `${myTokens.length} Token${myTokens.length === 1 ? "" : "s"}`;
+    transactionHistory.forEach(item => {
+      const rType = item.recordType || "purchase";
 
-    if (myTokens.length === 0) {
-      list.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13.5px;">Aap ne abhi tak koi token post nahi kiya.</div>`;
+      // 1) Normal token submitted by this client
+      if (rType === "purchase" && (item.submittedBy || "") === loggedInUsername) {
+        myEntries.push({
+          kind: "purchase",
+          item,
+          orderObj: null,
+          timestamp: item.timestamp || 0
+        });
+      }
+
+      // 2) Client placed a buy order on Sell Token or Sell Vehicle Info
+      if (rType === "sell_token" || rType === "sell_info") {
+        const orders = Array.isArray(item.orders) ? item.orders : [];
+        const myOrder = orders.find(o => o.username === loggedInUsername);
+        if (myOrder) {
+          myEntries.push({
+            kind: "order",
+            item,
+            orderObj: myOrder,
+            timestamp: myOrder.timestamp || item.timestamp || 0
+          });
+        }
+      }
+    });
+
+    myEntries.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    countBadge.textContent = `${myEntries.length} Record${myEntries.length === 1 ? "" : "s"}`;
+
+    if (myEntries.length === 0) {
+      list.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13.5px;">Aap ne abhi tak koi token ya order post nahi kiya.</div>`;
       return;
     }
 
-    list.innerHTML = myTokens
-      .map(item => {
-        const currentStatus = item.status || "Unpaid";
+    list.innerHTML = myEntries
+      .map(entry => {
+        const item = entry.item;
+
+        if (entry.kind === "purchase") {
+          const currentStatus = item.status || "Unpaid";
+          return `
+            <div class="history-card">
+              <div class="h-clickable-area" onclick="openFullDetailModal('${escapeHtml(item.recordId)}')">
+                <div class="h-top">
+                  <div>
+                    <div class="h-plate">${escapeHtml(item.plate)}</div>
+                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">${escapeHtml(item.dateTime)}</div>
+                  </div>
+                  <span class="status-badge status-${escapeHtml(currentStatus)}">${escapeHtml(currentStatus)}</span>
+                </div>
+                <div class="h-detail-row">
+                  <span class="h-label">Token Number:</span>
+                  <span class="h-token-badge">${escapeHtml(item.token)}</span>
+                </div>
+                <div class="h-detail-row">
+                  <span class="h-label">Account Holder:</span>
+                  <span class="h-val">${escapeHtml(item.holderName)}</span>
+                </div>
+                <div class="h-detail-row">
+                  <span class="h-label">Account Type:</span>
+                  <span class="h-val">${escapeHtml(item.walletType)}</span>
+                </div>
+                <div class="h-detail-row">
+                  <span class="h-label">Account Number:</span>
+                  <span class="h-val">${escapeHtml(item.accountNumber)}</span>
+                </div>
+                <div class="h-tap-hint">Tap card for full details →</div>
+              </div>
+            </div>
+          `;
+        }
+
+        // Order card for Sell Token or Sell Vehicle Info
+        const isPaidToMe = item.status === "Paid" && item.paidToUser === loggedInUsername;
+        const displayStatus = isPaidToMe ? "Paid" : "Unpaid";
+        const isTokenSale = item.recordType === "sell_token";
+
         return `
           <div class="history-card">
             <div class="h-clickable-area" onclick="openFullDetailModal('${escapeHtml(item.recordId)}')">
               <div class="h-top">
                 <div>
-                  <div class="h-plate">${escapeHtml(item.plate)}</div>
-                  <div style="font-size: 11px; color: #64748b; margin-top: 2px;">${escapeHtml(item.dateTime)}</div>
+                  <div class="h-plate">${isTokenSale ? "Token Order" : "Vehicle Info Order"}</div>
+                  <div style="font-size: 11px; color: #64748b; margin-top: 2px;">${escapeHtml(entry.orderObj.dateTime || item.dateTime)}</div>
                 </div>
-                <span class="status-badge status-${escapeHtml(currentStatus)}">${escapeHtml(currentStatus)}</span>
+                <span class="status-badge status-${escapeHtml(displayStatus)}">${escapeHtml(displayStatus)}</span>
               </div>
+              ${
+                isTokenSale
+                  ? `<div class="h-detail-row">
+                       <span class="h-label">Token Number:</span>
+                       <span class="h-token-badge">${escapeHtml(item.token)}</span>
+                     </div>`
+                  : `<div class="h-detail-row">
+                       <span class="h-label">Vehicle Number:</span>
+                       <span class="h-token-badge">${escapeHtml(item.plate)}</span>
+                     </div>`
+              }
               <div class="h-detail-row">
-                <span class="h-label">Token Number:</span>
-                <span class="h-token-badge">${escapeHtml(item.token)}</span>
+                <span class="h-label">Payment TID:</span>
+                <span class="h-val">${escapeHtml(entry.orderObj.tid)}</span>
               </div>
-              <div class="h-detail-row">
-                <span class="h-label">Account Holder:</span>
-                <span class="h-val">${escapeHtml(item.holderName)}</span>
-              </div>
-              <div class="h-detail-row">
-                <span class="h-label">Account Type:</span>
-                <span class="h-val">${escapeHtml(item.walletType)}</span>
-              </div>
-              <div class="h-detail-row">
-                <span class="h-label">Account Number:</span>
-                <span class="h-val">${escapeHtml(item.accountNumber)}</span>
-              </div>
-              <div class="h-tap-hint">Tap card for full details →</div>
+              ${
+                isPaidToMe
+                  ? (isTokenSale
+                      ? `<div class="h-detail-row"><span class="h-label">Vehicle Number:</span><span class="h-val">${escapeHtml(item.plate)}</span></div>
+                         <div class="h-detail-row"><span class="h-label">Till ID:</span><span class="h-val">${escapeHtml(item.tillId || "-")}</span></div>`
+                      : `<div class="h-detail-row"><span class="h-label">Registration Date:</span><span class="h-val">${escapeHtml(item.regDate || "-")}</span></div>
+                         <div class="h-detail-row"><span class="h-label">Province Code:</span><span class="h-val">${escapeHtml(item.provinceCode || "-")}</span></div>
+                         <div class="h-detail-row"><span class="h-label">Till ID:</span><span class="h-val">${escapeHtml(item.tillId || "-")}</span></div>`)
+                  : `<div class="h-tap-hint" style="color:#b45309;">Pending Owner Approval (Only Token/Vehicle & TID visible until Paid)</div>`
+              }
             </div>
           </div>
         `;
@@ -2375,25 +3086,134 @@
       .join("");
   }
 
-  // ==================== 6B. OWNER HISTORY (ALL TOKENS + STATUS & DELETE CONTROLS) ====================
+  // ==================== 6B. OWNER HISTORY + FILTERS ====================
+  function setParentFilter(parent) {
+    ownerParentFilter = parent;
+    document.querySelectorAll(".parent-chip").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-parent") === parent);
+    });
+    renderOwnerHistory();
+  }
+
+  function setStatusFilter(status) {
+    ownerStatusFilter = status;
+    document.querySelectorAll(".status-chip").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-status") === status);
+    });
+    renderOwnerHistory();
+  }
+
   async function renderOwnerHistory() {
     await fetchAllTransactionsFromCloud();
     const list = document.getElementById("history-list");
     const countBadge = document.getElementById("history-count");
 
-    countBadge.textContent = `${transactionHistory.length} Record${transactionHistory.length === 1 ? "" : "s"}`;
+    const filtered = transactionHistory.filter(item => {
+      const rType = item.recordType || "purchase";
+      const st = item.status || "Unpaid";
 
-    if (transactionHistory.length === 0) {
-      list.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13.5px;">Koi token record maujood nahi hai.</div>`;
+      if (ownerParentFilter !== "all" && rType !== ownerParentFilter) return false;
+      if (ownerStatusFilter !== "all" && st !== ownerStatusFilter) return false;
+      return true;
+    });
+
+    countBadge.textContent = `${filtered.length} Record${filtered.length === 1 ? "" : "s"}`;
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13.5px;">Is filter ke mutabiq koi record maujood nahi hai.</div>`;
       return;
     }
 
-    const sortedHistory = [...transactionHistory].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    const sortedHistory = [...filtered].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
     list.innerHTML = sortedHistory
       .map(item => {
         const currentStatus = item.status || "Unpaid";
         const postedBy = item.submittedBy || "-";
+        const rType = item.recordType || "purchase";
+        const ordersCount = Array.isArray(item.orders) ? item.orders.length : 0;
+
+        if (rType === "sell_token") {
+          return `
+            <div class="history-card">
+              <div class="h-clickable-area" onclick="openFullDetailModal('${escapeHtml(item.recordId)}')">
+                <div class="h-top">
+                  <div>
+                    <div class="h-plate">${escapeHtml(item.plate)} <span style="font-size:11px; color:#64748b;">(Sell Token)</span></div>
+                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">${escapeHtml(item.dateTime)}</div>
+                  </div>
+                  <span class="status-badge status-${escapeHtml(currentStatus)}">${escapeHtml(currentStatus)}</span>
+                </div>
+                <div class="h-detail-row">
+                  <span class="h-label">Token Number:</span>
+                  <span class="h-token-badge">${escapeHtml(item.token)}</span>
+                </div>
+                <div class="h-detail-row">
+                  <span class="h-label">Till ID:</span>
+                  <span class="h-val">${escapeHtml(item.tillId || "-")}</span>
+                </div>
+                <div class="h-detail-row">
+                  <span class="h-label">Buy Orders:</span>
+                  <span class="h-val" style="color:var(--primary-blue);">${ordersCount} User${ordersCount === 1 ? "" : "s"}</span>
+                </div>
+                ${item.paidToUser ? `<div class="h-detail-row"><span class="h-label">Paid To:</span><span class="h-val" style="color:#15803d;">${escapeHtml(item.paidToUser)}</span></div>` : ""}
+                <div class="h-tap-hint">Tap card for full details →</div>
+              </div>
+              <div class="h-actions">
+                <button type="button" class="btn-status-change" onclick="openStatusModal('${escapeHtml(item.recordId)}')">
+                  Change Status
+                </button>
+                <button type="button" class="btn-delete-tx" onclick="deleteTransaction('${escapeHtml(item.recordId)}')">
+                  Delete
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        if (rType === "sell_info") {
+          return `
+            <div class="history-card">
+              <div class="h-clickable-area" onclick="openFullDetailModal('${escapeHtml(item.recordId)}')">
+                <div class="h-top">
+                  <div>
+                    <div class="h-plate">${escapeHtml(item.plate)} <span style="font-size:11px; color:#64748b;">(Sell Vehicle Info)</span></div>
+                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">${escapeHtml(item.dateTime)}</div>
+                  </div>
+                  <span class="status-badge status-${escapeHtml(currentStatus)}">${escapeHtml(currentStatus)}</span>
+                </div>
+                <div class="h-detail-row">
+                  <span class="h-label">Reg Date:</span>
+                  <span class="h-val">${escapeHtml(item.regDate || "-")}</span>
+                </div>
+                <div class="h-detail-row">
+                  <span class="h-label">Province Code:</span>
+                  <span class="h-val">${escapeHtml(item.provinceCode || "-")}</span>
+                </div>
+                <div class="h-detail-row">
+                  <span class="h-label">Till ID:</span>
+                  <span class="h-val">${escapeHtml(item.tillId || "-")}</span>
+                </div>
+                <div class="h-detail-row">
+                  <span class="h-label">Buy Orders:</span>
+                  <span class="h-val" style="color:var(--primary-blue);">${ordersCount} User${ordersCount === 1 ? "" : "s"}</span>
+                </div>
+                ${item.paidToUser ? `<div class="h-detail-row"><span class="h-label">Paid To:</span><span class="h-val" style="color:#15803d;">${escapeHtml(item.paidToUser)}</span></div>` : ""}
+                <div class="h-tap-hint">Tap card for full details →</div>
+              </div>
+              <div class="h-actions">
+                <button type="button" class="btn-status-change" onclick="openStatusModal('${escapeHtml(item.recordId)}')">
+                  Change Status
+                </button>
+                <button type="button" class="btn-delete-tx" onclick="deleteTransaction('${escapeHtml(item.recordId)}')">
+                  Delete
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        // Default Purchase Token card
         return `
           <div class="history-card">
             <div class="h-clickable-area" onclick="openFullDetailModal('${escapeHtml(item.recordId)}')">
@@ -2445,21 +3265,53 @@
     const item = transactionHistory.find(r => r.recordId === recordId);
     if (!item) return;
 
+    const rType = item.recordType || "purchase";
     const st = item.status || "Unpaid";
-    const badge = document.getElementById("det-status");
-    badge.textContent = st;
-    badge.className = `status-badge status-${st}`;
+    const container = document.getElementById("det-dynamic-rows");
 
-    document.getElementById("det-user").textContent = item.submittedBy || "-";
-    document.getElementById("det-id").textContent = item.recordId;
-    document.getElementById("det-plate").textContent = item.plate;
-    document.getElementById("det-token").textContent = item.token;
-    document.getElementById("det-holder").textContent = item.holderName;
-    document.getElementById("det-wtype").textContent = item.walletType;
-    document.getElementById("det-wnum").textContent = item.accountNumber;
-    document.getElementById("det-volume").textContent = item.volume || "5.0 L";
-    document.getElementById("det-time").textContent = item.dateTime;
+    const rowHtml = (k, v, extraStyle = "") =>
+      `<div class="modal-row"><span class="r-key">${escapeHtml(k)}</span><span class="r-val" style="${extraStyle}">${escapeHtml(v ?? "-")}</span></div>`;
 
+    let html = `<div class="modal-row"><span class="r-key">Status</span><span class="status-badge status-${escapeHtml(st)}">${escapeHtml(st)}</span></div>`;
+
+    if (rType === "sell_token") {
+      html += rowHtml("Type", "Sell Token");
+      html += rowHtml("Vehicle Number", item.plate);
+      html += rowHtml("Token Number", item.token, "color:#14369b;");
+      html += rowHtml("Till ID", item.tillId);
+      if (item.paidToUser) html += rowHtml("Paid To Account", item.paidToUser, "color:#15803d;");
+      const orders = Array.isArray(item.orders) ? item.orders : [];
+      if (orders.length > 0 && currentRole === "owner") {
+        const summary = orders.map(o => `${o.username} (TID: ${o.tid})`).join(", ");
+        html += rowHtml("Orders", summary);
+      }
+      html += rowHtml("Date & Time", item.dateTime);
+    } else if (rType === "sell_info") {
+      html += rowHtml("Type", "Sell Vehicle Info");
+      html += rowHtml("Vehicle Number", item.plate);
+      html += rowHtml("Registration Date", item.regDate);
+      html += rowHtml("Province Code", item.provinceCode);
+      html += rowHtml("Till ID", item.tillId);
+      if (item.paidToUser) html += rowHtml("Paid To Account", item.paidToUser, "color:#15803d;");
+      const orders = Array.isArray(item.orders) ? item.orders : [];
+      if (orders.length > 0 && currentRole === "owner") {
+        const summary = orders.map(o => `${o.username} (TID: ${o.tid})`).join(", ");
+        html += rowHtml("Orders", summary);
+      }
+      html += rowHtml("Date & Time", item.dateTime);
+    } else {
+      html += rowHtml("Submitted By", item.submittedBy);
+      html += rowHtml("Record ID", item.recordId);
+      html += rowHtml("Vehicle Number", item.plate);
+      html += rowHtml("Token Number", item.token, "color:#14369b;");
+      html += rowHtml("Account Holder", item.holderName);
+      html += rowHtml("Account Type", item.walletType);
+      html += rowHtml("Account Number", item.accountNumber);
+      html += rowHtml("Fuel Volume", item.volume || "5.0 L");
+      html += rowHtml("Date & Time", item.dateTime);
+    }
+
+    container.innerHTML = html;
     document.getElementById("detail-modal").classList.add("show");
   }
 
@@ -2505,8 +3357,31 @@
     if (!record) return;
 
     selectedRecordIdForStatus = recordId;
-    document.getElementById("status-modal-token").textContent = `${record.token} (${record.plate})`;
+    const rType = record.recordType || "purchase";
+    document.getElementById("status-modal-token").textContent = `${record.token || record.plate} (${record.plate})`;
     document.getElementById("status-select-dropdown").value = record.status || "Unpaid";
+
+    const buyerWrap = document.getElementById("status-buyer-select-wrap");
+    const buyerSelect = document.getElementById("status-buyer-dropdown");
+
+    if (rType === "sell_token" || rType === "sell_info") {
+      const orders = Array.isArray(record.orders) ? record.orders : [];
+      buyerWrap.style.display = "block";
+      if (orders.length === 0) {
+        buyerSelect.innerHTML = `<option value="">-- Koi order nahi aya --</option>`;
+      } else {
+        buyerSelect.innerHTML = orders
+          .map(o => `<option value="${escapeHtml(o.username)}">${escapeHtml(o.username)} (TID: ${escapeHtml(o.tid)})</option>`)
+          .join("");
+        if (record.paidToUser) {
+          buyerSelect.value = record.paidToUser;
+        }
+      }
+    } else {
+      buyerWrap.style.display = "none";
+      buyerSelect.innerHTML = "";
+    }
+
     document.getElementById("status-modal").classList.add("show");
   }
 
@@ -2521,7 +3396,22 @@
 
     const item = transactionHistory.find(r => r.recordId === selectedRecordIdForStatus);
     if (item) {
-      await patchTransactionStatusInCloud(item, newStatus);
+      const rType = item.recordType || "purchase";
+      if (rType === "sell_token" || rType === "sell_info") {
+        const selectedBuyer = document.getElementById("status-buyer-dropdown").value;
+        if (newStatus === "Paid") {
+          if (!selectedBuyer) {
+            showToast("Paid karne ke liye pehle buyer account select karein.");
+            return;
+          }
+          await patchTransactionInCloud(item, { status: "Paid", paidToUser: selectedBuyer });
+        } else {
+          await patchTransactionInCloud(item, { status: newStatus, paidToUser: null });
+        }
+      } else {
+        await patchTransactionStatusInCloud(item, newStatus);
+      }
+
       if (document.getElementById("tab-dashboard").style.display !== "none") {
         await renderOwnerDashboard();
       }
